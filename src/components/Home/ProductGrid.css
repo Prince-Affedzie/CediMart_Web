@@ -1,0 +1,191 @@
+/* src/components/Home/ProductGrid.css
+   Scoped with the "pg-" prefix so it can't collide with global styles.
+   Retheme by overriding the variables below (or set them on :root). */
+
+.pg-section {
+  /* CediMart brand tokens */
+  --pg-brand: #0d9488;
+  --pg-brand-light: #14b8a6;
+  --pg-brand-dark: #0f766e;
+  --pg-accent: #f97316;
+  --pg-surface: #ffffff;
+  --pg-bg: #f8fafc;
+  --pg-border: #e2e8f0;
+  --pg-text: #0f172a;
+  --pg-muted: #475569;
+
+  max-width: 1280px;
+  margin: 0 auto 28px;
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Header band (scrolls with the page) ---------- */
+
+.pg-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: #fff;
+  background:
+    linear-gradient(110deg, var(--pg-brand-dark) 0%, var(--pg-brand) 55%, var(--pg-brand-light) 100%);
+  overflow: hidden;
+}
+
+/* Gold edge + soft diagonal shape for energy without clutter */
+.pg-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--pg-accent);
+}
+
+.pg-head::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: 140px;
+  width: 140px;
+  height: 220%;
+  background: rgba(255, 255, 255, 0.07);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.pg-head-text {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-left: 6px;
+}
+
+.pg-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.pg-sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pg-link {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pg-brand-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pg-link-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pg-brand);
+  color: #fff;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pg-link-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pg-link:hover {
+  background: var(--pg-accent);
+  color: #fff;
+}
+
+.pg-link:hover .pg-link-icon {
+  background: #fff;
+  color: var(--pg-accent);
+  transform: translateX(2px);
+}
+
+.pg-link:focus-visible {
+  outline: 3px solid var(--pg-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Grid ---------- */
+
+.pg-body {
+  padding: 16px;
+  background: var(--pg-bg);
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pg-grid > * {
+  min-width: 0;
+}
+
+/* Only the loaded grid fades in once; skeletons stay static */
+.pg-grid--loaded {
+  animation: pg-fade 0.4s ease-out both;
+}
+
+@keyframes pg-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .pg-head { padding: 18px 24px; }
+  .pg-body { padding: 20px; }
+  .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+
+@media (min-width: 960px) {
+  .pg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .pg-body { padding: 24px; }
+  .pg-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+}
+
+/* Small phones: keep the button compact */
+@media (max-width: 420px) {
+  .pg-head { padding: 14px 14px 14px 16px; }
+  .pg-link { padding: 6px 6px 6px 12px; font-size: 0.8rem; }
+  .pg-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-grid--loaded { animation: none; }
+  .pg-link, .pg-link-icon { transition: none; }
+}
