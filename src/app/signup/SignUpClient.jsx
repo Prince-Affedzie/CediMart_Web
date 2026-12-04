@@ -283,7 +283,7 @@ export default function SignUpClient() {
               <span className="su-terms-text">
                 I agree to the{' '}
                 <Link
-                  href="/terms-of-service"
+                  href="/terms"
                   className="su-terms-link"
                   onClick={(e) => e.stopPropagation()}
                 >
