@@ -127,18 +127,6 @@ export default function ProductCard({ product, index = 0, skeleton = false }) {
           {isOnSale && (
             <span className="prod-badge prod-badge-sale">-{pct}%</span>
           )}
-          {cond && !isOnSale && (
-            <span
-              className="prod-badge prod-badge-cond"
-              style={{ background: cond.bg, color: cond.color }}
-            >
-              {cond.label}
-            </span>
-          )}
-          {product.negotiable && (
-            <span className="prod-badge prod-badge-nego">Nego.</span>
-          )}
-
           <div
             className="prod-overlay"
             style={{ opacity: !isMobile && hovered ? 1 : 0 }}
