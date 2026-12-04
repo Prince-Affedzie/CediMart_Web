@@ -11,7 +11,7 @@ import React, {
   useRef,
 } from 'react';
 import AuthService from '@/services/authService';
-import API from '@/apis/axios';
+import API from '@/apis/baseUrl';
 import {
   updateProfile,
   deleteProfile,

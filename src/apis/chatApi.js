@@ -1,5 +1,5 @@
 // src/Apis/chatApi.js
-import API from './axios';
+import API from './baseUrl';
 
 
 export const openConversation = (data) => API.post('/api/chat/conversations', data);

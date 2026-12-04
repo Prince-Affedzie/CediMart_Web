@@ -1,4 +1,4 @@
-import API from './axios'
+import API from './baseUrl'
 
 export const getAllProducts = (params) => API.get('/api/products', { params });
 export const getProductById =(id)=>API.get(`/api/product/${id}`)

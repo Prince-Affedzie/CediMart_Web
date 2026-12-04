@@ -27,9 +27,9 @@ export default function ProductCard({ product, whatsappLink }) {
           alt={product.name}
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold" style={{ backgroundColor: condition.bg, color: condition.text }}>
+        {/*<span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold" style={{ backgroundColor: condition.bg, color: condition.text }}>
           {condition.label}
-        </span>
+        </span>*/}
         {product.negotiable && (
           <span className="absolute top-3 right-3 bg-green-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Negotiable</span>
         )}

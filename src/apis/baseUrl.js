@@ -8,8 +8,7 @@ import {
 
 const API = axios.create({
   baseURL:
-    process.env.NEXT_PUBLIC_API_URL ||
-    'https://freshyfood-factory-57c5d00d92ac.herokuapp.com/',
+    process.env.API_URL,
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',

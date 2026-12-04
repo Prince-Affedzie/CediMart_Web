@@ -1,5 +1,5 @@
 // src/apis/feedApi.js
-import API from './axios'
+import API from './baseUrl'
 
 // ─── Feed ──────────────────────────────────────────────────────────────────
 export const getFeed = (params = {}) => 

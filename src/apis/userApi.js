@@ -1,4 +1,4 @@
-import API from './axios'
+import API from './baseUrl'
 
 export const SignUp = (data)=>API.post('/api/register/account',data)
 export const login =(data)=>API.post('/api/login',data)

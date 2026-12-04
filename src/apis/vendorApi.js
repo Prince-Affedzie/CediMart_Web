@@ -1,4 +1,4 @@
-import API from './axios'
+import API from './baseUrl'
 export const createVendorProfile = async (data) => {
   try {
     // CRITICAL: For FormData with images, do NOT set Content-Type manually

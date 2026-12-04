@@ -1,4 +1,4 @@
-import API from './axios'
+import API from './baseUrl'
 
 export const aiSearch = (query,conversationId) =>
   API.post('/api/ai/i/search', {query,conversationId });

@@ -1,4 +1,4 @@
-import API from './axios'
+import API from './baseUrl'
 
 export const getOTP = (phoneNumber) =>
   API.post('/api/send-otp', { phoneNumber });

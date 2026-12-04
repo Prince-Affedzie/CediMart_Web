@@ -1,5 +1,5 @@
 // src/services/authService.js
-import API from '@/apis/axios';
+import API from '@/apis/baseUrl';
 
 class AuthService {
   async signUp(userData) {

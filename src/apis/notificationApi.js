@@ -1,4 +1,4 @@
-import API from './axios';
+import API from './baseUrl';
 
 export const createNotification =(data)=>API.post('/api/notifications',data)
 export const getNotifications = ()=>API.get('/api/notifications')
