@@ -10,7 +10,16 @@ import {NotificationProvider} from '@/context/NotificationContext'
 import {ChatProvider} from '@/context/ChatContext'
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next"
+import { Inter } from "next/font/google";
 import './globals.css';
+
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata = {
   title: {
@@ -156,9 +165,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable} >
       <body
-        className="inter_396b12ce-module__rRjk0G__className bg-gray-50"
+        className="font-sans antialiased bg-gray-50"
         suppressHydrationWarning
       >
         <AuthProvider>

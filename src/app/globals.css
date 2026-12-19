@@ -1,4 +1,26 @@
 @import "tailwindcss";
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
 
 @layer base {
   html {
@@ -34,7 +56,7 @@
 
 /* ── Pagination ── */
 .lp-pagination { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 44px; flex-wrap: wrap; }
-.lp-pg-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--surf); border: 1px solid var(--border); color: var(--off); font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 9px; cursor: pointer; transition: all .18s; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 38px; justify-content: center; }
+.lp-pg-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--surf); border: 1px solid var(--border); color: var(--off); font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 9px; cursor: pointer; transition: all .18s; font-family: var(--font-sans); min-width: 38px; justify-content: center; }
 .lp-pg-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
 .lp-pg-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 .lp-pg-btn:disabled { opacity: .35; cursor: not-allowed; }
@@ -160,7 +182,7 @@
 
   background: linear-gradient(135deg, #0D9488, #14B8A6);
   color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 800;
   font-size: 14px;
   padding: 14px 22px;
