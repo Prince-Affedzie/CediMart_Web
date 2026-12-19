@@ -23,9 +23,9 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.freshy
     <div className="home-page">
       <main className="home-main">
         
-
-        <HomeTop />                 {/* sidebar + hero + promos */}
         <div className="only-mobile"><BrowseByCategory /></div>
+        <HomeTop />                 {/* sidebar + hero + promos */}
+        
         <TrustStrip />
 
         <DealsRail

@@ -227,11 +227,7 @@ export default function HomeSearchBar({ variant = 'page' }) {
           </button>
         )}
 
-        {/* ── Submit ── */}
-        <button type="submit" className="hs-submit" aria-label="Search">
-          <Search size={17} strokeWidth={2.6} />
-          <span className="hs-submit-label">Search</span>
-        </button>
+        
       </form>
 
       {/* ── Suggestions dropdown ── */}
