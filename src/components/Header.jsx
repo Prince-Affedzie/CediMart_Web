@@ -26,14 +26,14 @@ import { useAuth } from '@/context/AuthContext';
 const DESKTOP_LINKS = [
   { label: 'Home',     href: '/',         icon: HomeIcon },
   { label: 'Vendors',  href: '/vendors',  icon: Store },
-  { label: 'Listings', href: '/listings', icon: Package },
+  { label: 'Shop', href: '/listings', icon: Package },
 ];
 
 // Mobile drawer: the full list.
 const MOBILE_LINKS = [
   { label: 'Home',         href: '/',             icon: HomeIcon },
   { label: 'Vendors',      href: '/vendors',      icon: Store },
-  { label: 'Listings',     href: '/listings',     icon: Package },
+  { label: 'Shop',     href: '/listings',     icon: Package },
   { label: 'AI Assistant', href: '/ai-assistant', icon: Bot },
   { label: 'About',        href: '/about',        icon: BookOpen },
   { label: 'Contact',      href: '/contact',      icon: MessageCircle },

@@ -14,7 +14,7 @@ import { CATEGORIES } from '@/constants/listings/categories';
 import { SUBCATEGORIES } from '@/constants/listings/subcategories';
 import { SORT_OPTIONS, CAMPUS_OPTIONS } from '@/constants/listings/options';
 
-import ProductCard from '@/components/Listings/ProductCard';
+import ProductCard from '@/components/Home/ProductCard';
 import SkeletonCard from '@/components/Listings/SkeletonCard';
 import Pagination from '@/components/Listings/Pagination';
 
