@@ -56,15 +56,14 @@ export default function Footer() {
     <div className="footer-wrap">
       <style>{`
         /* ═══════════════════════════════════════════════════════════
-           FOOTER
-           Palette matches the rest of the app: teal for accents,
-           neutral dark surface, muted text for links.
+           FOOTER — deep navy anchor, orange accents, Inter throughout
            ═══════════════════════════════════════════════════════════ */
         .footer {
-          background: #0F172A;                 /* slate-900, matches --text token family */
-          border-top: 1px solid rgba(148, 163, 184, 0.14);
+          background: #0F2347;
+          border-top: 3px solid #EA580C;
           padding: 64px clamp(20px, 5vw, 80px) 32px;
-          color: #CBD5E1;
+          color: #D6DEEB;
+          font-family: inherit;
         }
 
         .footer-inner {
@@ -97,8 +96,8 @@ export default function Footer() {
         .footer-logo-mark {
           width: 34px;
           height: 34px;
-          border-radius: 9px;
-          background: linear-gradient(135deg, #0D9488, #14B8A6);
+          border-radius: 10px;
+          background: linear-gradient(135deg, #EA580C, #F97316);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -106,22 +105,22 @@ export default function Footer() {
           font-size: 16px;
           color: #FFFFFF;
           letter-spacing: -0.5px;
-          box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+          box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
         }
         .footer-logo-text {
-          font-size: 17.5px;
+          font-size: 18px;
           font-weight: 800;
-          color: #F1F5F9;
+          color: #FFFFFF;
           letter-spacing: -0.3px;
         }
-        .footer-logo-text span { color: #14B8A6; }
+        .footer-logo-text span { color: #F97316; }
 
         /* ── Brand blurb ── */
         .footer-brand-sub {
-          font-size: 13px;
-          color: #94A3B8;
+          font-size: 13.5px;
+          color: #A9B6CC;
           line-height: 1.7;
-          max-width: 300px;
+          max-width: 320px;
           margin: 0 0 16px;
         }
 
@@ -135,25 +134,21 @@ export default function Footer() {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          font-size: 11px;
-          font-weight: 700;
-          color: #5EEAD4;
-          background: rgba(13, 148, 136, 0.12);
-          border: 1px solid rgba(20, 184, 166, 0.25);
-          padding: 4px 9px;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #FDBA74;
+          background: rgba(249, 115, 22, 0.12);
+          border: 1px solid rgba(249, 115, 22, 0.3);
+          padding: 4px 10px;
           border-radius: 20px;
-          letter-spacing: 0.02em;
         }
 
         /* ── Column headers and links ── */
         .footer-col-title {
-          font-size: 10px;
+          font-size: 14px;
           font-weight: 700;
-          color: #64748B;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
+          color: #FFFFFF;
           margin: 0 0 16px;
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
         }
 
         .footer-links {
@@ -164,13 +159,20 @@ export default function Footer() {
 
         .footer-link {
           font-size: 13.5px;
-          color: #CBD5E1;
+          color: #C3CEDF;
           text-decoration: none;
           transition: color 0.15s ease;
           width: fit-content;
         }
         .footer-link:hover {
-          color: #5EEAD4;                     /* teal-300 — clearly interactive */
+          color: #FDBA74;
+        }
+        .footer-link:focus-visible,
+        .footer-social:focus-visible,
+        .footer-logo:focus-visible {
+          outline: 2px solid #F97316;
+          outline-offset: 3px;
+          border-radius: 6px;
         }
 
         /* ── Bottom bar ── */
@@ -180,14 +182,13 @@ export default function Footer() {
           align-items: center;
           flex-wrap: wrap;
           gap: 16px;
-          border-top: 1px solid rgba(148, 163, 184, 0.14);
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
           padding-top: 24px;
         }
 
         .footer-copy {
-          font-size: 12px;
-          color: #64748B;
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
+          font-size: 12.5px;
+          color: #8E9BB3;
           margin: 0;
         }
 
@@ -197,12 +198,12 @@ export default function Footer() {
         }
 
         .footer-social {
-          width: 34px;
-          height: 34px;
-          border-radius: 9px;
-          background: rgba(148, 163, 184, 0.08);
-          border: 1px solid rgba(148, 163, 184, 0.15);
-          color: #94A3B8;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          color: #C3CEDF;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -210,14 +211,19 @@ export default function Footer() {
           transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
         }
         .footer-social:hover {
-          background: rgba(13, 148, 136, 0.16);
-          color: #5EEAD4;
-          border-color: rgba(20, 184, 166, 0.4);
+          background: #EA580C;
+          color: #FFFFFF;
+          border-color: #EA580C;
           transform: translateY(-1px);
         }
 
         @media (max-width: 560px) {
           .footer-bottom { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .footer-link, .footer-social { transition: none; }
+          .footer-social:hover { transform: none; }
         }
       `}</style>
 

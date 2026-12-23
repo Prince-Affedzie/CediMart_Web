@@ -4,58 +4,54 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { fmtPrice } from '@/utils/formatPrice';
-import {
-  CONDITION_MAP,
-  CATEGORY_ICONS,
-  DEFAULT_CATEGORY_ICON,
-} from './constants';
+import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from './constants';
 
 // ── Styles (kept in this file) ──────────────────────────────────────────────
 const CARD_CSS = `
-.prod-card-link { display: block; height: 100%; color: inherit; text-decoration: none; }
+.prod-card-link { display: block; height: 100%; color: inherit; text-decoration: none; font-family: inherit; }
+.prod-card-link:focus-visible { outline: 2px solid #EA580C; outline-offset: 3px; border-radius: 16px; }
 
 .prod-card {
   display: flex; flex-direction: column; height: 100%;
-  background: #fff; border: 1px solid #E8EEF0; border-radius: 16px; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #EADFCC; border-radius: 16px; overflow: hidden;
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 @media (hover: hover) {
   .prod-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(13,148,136,.35);
-    box-shadow: 0 14px 32px rgba(15,61,38,.12);
+    border-color:rgba(15,35,71,.25);
+    box-shadow: 0 14px 32px rgba(15,35,71,.14);
   }
   .prod-card:hover .prod-img { transform: scale(1.04); }
 }
 
-.prod-img-wrap { position: relative; aspect-ratio: 4 / 3; background: #F1F5F9; overflow: hidden; }
+.prod-img-wrap { position: relative; aspect-ratio: 4 / 3; background: #F5EBDC; overflow: hidden; }
 .prod-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-.prod-img-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #94A3B8; }
+.prod-img-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #7D8797; }
 
 .prod-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .prod-badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.4; }
-.prod-badge-sale { background: #DC2626; color: #fff; }
-.prod-badge-cond { background: rgba(255,255,255,.95); color: #0F3D26; }
+.prod-badge-sale { background: #EA580C; color: #fff; box-shadow: 0 4px 10px -4px rgba(234,88,12,.6); }
 
 .prod-info { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
 .prod-cat {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11.5px; font-weight: 600; color: #0D9488; text-transform: capitalize;
+  font-size: 11.5px; font-weight: 600; color: #7D8797; text-transform: capitalize;
 }
 
 .prod-name {
-  margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: #0F172A;
+  margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: #14213D;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   min-height: calc(1.35em * 2);
 }
 
 .prod-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
-.prod-price { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
-.prod-original { font-size: 12.5px; color: #94A3B8; }
+.prod-price { font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: #EA580C; font-variant-numeric: tabular-nums; }
+.prod-original { font-size: 12.5px; color: #7D8797; font-variant-numeric: tabular-nums; }
 
 .prod-foot {
   display: flex; align-items: center; gap: 5px; padding-top: 8px;
-  border-top: 1px solid #EEF2F4; font-size: 12px; color: #64748B;
+  border-top: 1px solid #F1E7D8; font-size: 12px; color: #7D8797;
 }
 .prod-campus { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -63,6 +59,11 @@ const CARD_CSS = `
   .prod-info { padding: 10px 11px 12px; }
   .prod-name { font-size: 13.5px; }
   .prod-price { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prod-card, .prod-img { transition: none; }
+  .prod-card:hover { transform: none; }
 }
 `;
 
@@ -77,7 +78,7 @@ function CardStyles() {
 }
 
 export default function ProductCard({ product, index = 0, skeleton = false }) {
-  // ── Skeleton branch (unchanged) ───────────────────────────────────────────
+  // ── Skeleton branch (shimmer styles live in home.css) ─────────────────────
   if (skeleton) {
     return (
       <div className="prod-card prod-card-skeleton" aria-hidden="true">
@@ -99,7 +100,6 @@ export default function ProductCard({ product, index = 0, skeleton = false }) {
   if (!product || !product._id) return null;
 
   const img = product.images?.[0] || product.image || null;
-  const cond = CONDITION_MAP[product.condition] || null;
   const CategoryIcon = CATEGORY_ICONS[product.category] || DEFAULT_CATEGORY_ICON;
 
   const isOnSale =
@@ -135,7 +135,7 @@ export default function ProductCard({ product, index = 0, skeleton = false }) {
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src =
-                  'https://placehold.co/400x300/F1F5F9/94A3B8?text=No+Image';
+                  'https://placehold.co/400x300/F5EBDC/7D8797?text=No+Image';
               }}
             />
           ) : (
@@ -144,10 +144,11 @@ export default function ProductCard({ product, index = 0, skeleton = false }) {
             </div>
           )}
 
-          <div className="prod-badges">
-            {isOnSale && <span className="prod-badge prod-badge-sale">-{pct}%</span>}
-            
-          </div>
+          {isOnSale && (
+            <div className="prod-badges">
+              <span className="prod-badge prod-badge-sale">-{pct}%</span>
+            </div>
+          )}
         </div>
 
         <div className="prod-info">
@@ -159,12 +160,7 @@ export default function ProductCard({ product, index = 0, skeleton = false }) {
           <h3 className="prod-name">{product.name}</h3>
 
           <div className="prod-price-row">
-            <span
-              className="prod-price"
-              style={{ color: isOnSale ? '#DC2626' : '#F97316' }}
-            >
-              {fmtPrice(product.price)}
-            </span>
+            <span className="prod-price">{fmtPrice(product.price)}</span>
             {isOnSale && (
               <s className="prod-original">
                 {fmtPrice(product.discountInfo.originalPrice)}

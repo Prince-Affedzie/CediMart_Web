@@ -1,43 +1,43 @@
 /* src/app/listings/listings.css */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
 /* ═══════════════════════════════════════════════════════════════════════
    DESIGN TOKENS
    ─────────────────────────────────────────────────────────────────────
-   Teal   → structure, navigation, "you are here"
-   Orange → value, primary action, "do this"
-   Coral  → danger, sale, "remove"
-   Grey   → everything else
+   Navy      → structure, navigation, "you are here"
+   Orange    → price and primary action only
+   Red       → danger, remove
+   Cream/tan → everything else
+   Font      → inherited (Inter, from the root layout)
    ═══════════════════════════════════════════════════════════════════════ */
 
 .lp-page {
-  --void: #F2F4F7;
+  --void: #FFF;
   --surf: #FFFFFF;
-  --elev: #EAEEF3;
-  --border: #E2E8F0;
+  --elev: #F5EBDC;
+  --border: #EADFCC;
 
-  /* Teal — brand backbone */
-  --brand: #0D9488;
-  --brand-l: #14B8A6;
-  --brand-d: #0F766E;
-  --brand-dim: rgba(13, 148, 136, 0.08);
-  --brand-bg: #F0FDFA;
-  --brand-border: #99F6E4;
+  /* Navy: the old --brand names are kept so every rule below still works */
+  --brand: #0F2347;
+  --brand-l: #1B3566;
+  --brand-d: #0F2347;
+  --brand-dim: rgba(15, 35, 71, 0.06);
+  --brand-bg: #F5EBDC;
+  --brand-border: #EADFCC;
 
-  /* Orange — value + primary actions */
-  --accent: #F97316;
-  --accent-d: #EA580C;
-  --accent-dim: rgba(249, 115, 22, 0.08);
-  --accent-bg: #FFF7ED;
-  --accent-border: #FED7AA;
+  /* Orange: price and primary actions */
+  --accent: #EA580C;
+  --accent-d: #C2410C;
+  --accent-dim: rgba(234, 88, 12, 0.08);
+  --accent-bg: #FFF1E3;
+  --accent-border: #FBD5B0;
 
-  /* Coral — sale, danger */
+  /* Red: danger only */
   --coral: #DC2626;
   --coral-dim: rgba(220, 38, 38, 0.08);
 
-  --text: #0F172A;
-  --off: #475569;
-  --muted: #94A3B8;
+  --text: #14213D;
+  --off: #4B5A75;
+  --muted: #7D8797;
 
   /* Matches Header.jsx's .nav { height: 64px } */
   --header-h: 64px;
@@ -60,8 +60,8 @@
   min-height: 100vh;
   background: var(--void);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  overflow-x: clip;
+  font-family: inherit;
+  overflow-x: hidden;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -103,7 +103,7 @@ a.lp-card { text-decoration: none; color: inherit; }
    height, and no such alignment trick is needed at all. */
 
 .lp-topbar {
-  background: var(--surf);
+  background: var(--void);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -151,7 +151,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   transition: background .15s, border-color .15s;
 }
 .lp-deliver-pill:hover {
-  background: #DCFAF6;
+  background: #EADFCC;
   border-color: var(--brand);
 }
 
@@ -192,7 +192,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--elev);
+  background: var(--void);
   border: 1.5px solid transparent;
   border-radius: 12px;
   padding: 0 0 0 14px;
@@ -211,7 +211,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   transition: color .15s;
 }
 .lp-search-bar:focus-within .lp-search-icon {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .lp-search-input {
@@ -266,7 +266,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--surf);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
+  box-shadow: 0 8px 28px rgba(15, 35, 71, .14);
   overflow: hidden;
   z-index: 20;
 }
@@ -324,8 +324,9 @@ a.lp-card { text-decoration: none; color: inherit; }
 }
 .lp-live-meta strong {
   color: var(--accent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
   font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 .lp-live-loc {
   color: var(--brand);
@@ -420,9 +421,9 @@ a.lp-card { text-decoration: none; color: inherit; }
   padding: 6px 10px;
   transition: color .15s, border-color .15s;
 }
-.lp-sort-tab:hover { color: var(--brand-d); }
+.lp-sort-tab:hover { color: var(--brand); }
 .lp-sort-tab.is-active {
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 800;
   border-bottom-color: var(--accent);
 }
@@ -449,9 +450,9 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--brand-dim);
 }
 .lp-toolbar-filter.is-active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-dim);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-dim);
 }
 
 .lp-toolbar-filter-count {
@@ -491,7 +492,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   font-weight: 700;
   color: var(--brand-d);
   background: var(--brand-dim);
-  border: 1px solid rgba(13, 148, 136, .25);
+  border: 1px solid rgba(15, 35, 71, .2);
   border-radius: 20px;
   padding: 5px 10px 5px 12px;
 }
@@ -560,7 +561,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--surf);
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 35, 71, 0.04);
   overflow: hidden;
   min-width: 0;
   z-index: 20;
@@ -582,7 +583,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   color: var(--brand);
   padding: 0 20px;
   margin-bottom: 6px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
 }
 
 .lp-sidebar-divider {
@@ -605,7 +606,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   border-left: 3px solid transparent;
   cursor: pointer;
   text-align: left;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--off);
@@ -667,7 +668,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   border-left: 3px solid transparent;
   cursor: pointer;
   text-align: left;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 400;
   color: var(--muted);
@@ -709,12 +710,12 @@ a.lp-card { text-decoration: none; color: inherit; }
 
 .lp-mcat {
   display: none;
-  background: var(--surf);
+  background: var(--void);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: var(--header-h);
   z-index: 40;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+  box-shadow: 0 1px 0 rgba(15, 35, 71, 0.03);
   min-width: 0;
 }
 
@@ -748,7 +749,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--elev);
   border: 1.5px solid var(--border);
   color: var(--off);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -765,7 +766,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+  box-shadow: 0 4px 12px rgba(15, 35, 71, 0.22);
 }
 .lp-mcat-pill.is-active:hover {
   background: var(--brand);
@@ -804,7 +805,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: transparent;
   border: 1px solid var(--border);
   color: var(--muted);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -893,12 +894,12 @@ a.lp-card { text-decoration: none; color: inherit; }
               box-shadow .22s,
               border-color .2s;
   animation: fadeUp .35s ease both;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 35, 71, 0.04);
 }
 .lp-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(13, 148, 136, 0.14);
-  border-color: var(--brand);
+  box-shadow: 0 14px 32px rgba(15, 35, 71, 0.14);
+  border-color: rgba(15, 35, 71, .3);
 }
 
 .lp-card-img-wrap {
@@ -946,14 +947,14 @@ a.lp-card { text-decoration: none; color: inherit; }
   gap: 3px;
 }
 .lp-badge-sale {
-  background: var(--coral);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(220, 38, 38, .22);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, .25);
 }
 .lp-badge-nego {
   background: #fff;
-  color: var(--accent);
-  border: 1px solid rgba(249, 115, 22, .35);
+  color: var(--brand);
+  border: 1px solid rgba(15, 35, 71, .25);
   box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 }
 
@@ -1016,13 +1017,13 @@ a.lp-card { text-decoration: none; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--brand);
   background: var(--brand-dim);
   border-radius: 6px;
   padding: 2px 7px 2px 6px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
   width: fit-content;
 }
 
@@ -1050,7 +1051,8 @@ a.lp-card { text-decoration: none; color: inherit; }
   font-size: 17px;
   font-weight: 800;
   color: var(--accent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -.3px;
   line-height: 1.2;
 }
@@ -1059,7 +1061,8 @@ a.lp-card { text-decoration: none; color: inherit; }
   font-size: 11.5px;
   color: var(--muted);
   text-decoration: line-through;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
@@ -1135,7 +1138,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   margin-bottom: 18px;
 }
 .lp-empty-reset {
-  background: var(--accent);
+  background: var(--brand);
   color: #fff;
   border: none;
   font-size: 13px;
@@ -1145,7 +1148,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   cursor: pointer;
   transition: background .18s;
 }
-.lp-empty-reset:hover { background: var(--accent-d); }
+.lp-empty-reset:hover { background: var(--brand-l); }
 
 /* ══════════════════════ PAGINATION ══════════════════════════════════════ */
 
@@ -1171,7 +1174,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   border-radius: 9px;
   cursor: pointer;
   transition: all .18s;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit;
   min-width: 38px;
   justify-content: center;
 }
@@ -1181,10 +1184,10 @@ a.lp-card { text-decoration: none; color: inherit; }
   background: var(--brand-dim);
 }
 .lp-pg-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(249, 115, 22, .28);
+  box-shadow: 0 4px 12px rgba(15, 35, 71, .22);
 }
 .lp-pg-btn:disabled {
   opacity: .35;
@@ -1201,7 +1204,7 @@ a.lp-card { text-decoration: none; color: inherit; }
 .lp-sheet-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, .45);
+  background: rgba(15, 35, 71, .45);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1219,7 +1222,7 @@ a.lp-card { text-decoration: none; color: inherit; }
   padding: 12px 20px 20px;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 -8px 40px rgba(15, 23, 42, .2);
+  box-shadow: 0 -8px 40px rgba(15, 35, 71, .2);
 }
 @media (min-width: 720px) {
   .lp-sheet { border-radius: 20px; }
@@ -1289,11 +1292,11 @@ a.lp-card { text-decoration: none; color: inherit; }
   font-weight: 800;
   margin-top: 24px;
   transition: background .18s;
-  box-shadow: 0 6px 18px rgba(249, 115, 22, .22);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, .22);
 }
 .lp-sheet-apply:hover {
   background: var(--accent-d);
-  box-shadow: 0 8px 22px rgba(249, 115, 22, .32);
+  box-shadow: 0 8px 22px rgba(234, 88, 12, .32);
 }
 
 /* ══════════════════════ CHIPS INSIDE SHEETS ═════════════════════════════ */
@@ -1491,7 +1494,7 @@ a.lp-card { text-decoration: none; color: inherit; }
 .lp-side-all:hover .lp-side-chip,
 .lp-side-row:hover .lp-side-chip { background: var(--brand-bg); color: var(--brand); }
 
-/* Active state: teal tint, solid chip, left accent bar */
+/* Active state: navy tint, solid chip, left accent bar */
 .lp-side-all.is-active,
 .lp-side-row.is-active { background: var(--brand-dim); }
 .lp-side-all.is-active,

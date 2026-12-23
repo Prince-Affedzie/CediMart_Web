@@ -120,9 +120,9 @@ export default function TermsPage() {
       <style>{`
         .tos-root {
           min-height: 100vh;
-          background: #F8FAFC;
+          background: #FFFFFF;
           font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-          color: #0F172A;
+          color: #14213D;
         }
 
         .tos-container {
@@ -137,7 +137,7 @@ export default function TermsPage() {
           gap: 6px;
           font-size: 14px;
           font-weight: 600;
-          color: #0D9488;
+          color: #0F2347;
           text-decoration: none;
           margin-bottom: 24px;
           transition: opacity 0.15s ease;
@@ -148,7 +148,7 @@ export default function TermsPage() {
         .tos-header {
           padding-bottom: 28px;
           margin-bottom: 36px;
-          border-bottom: 1px solid #E2E8F0;
+          border-bottom: 1px solid #E4E8EE;
         }
 
         .tos-title {
@@ -156,25 +156,25 @@ export default function TermsPage() {
           font-weight: 800;
           letter-spacing: -0.02em;
           margin: 0 0 10px;
-          color: #0F172A;
+          color: #14213D;
         }
 
         .tos-updated {
           font-size: 13.5px;
           font-weight: 600;
-          color: #64748B;
+          color: #7D8797;
         }
 
         .tos-intro {
           font-size: 15.5px;
           line-height: 1.7;
-          color: #334155;
+          color: #4B5A75;
           margin: 0 0 12px;
         }
 
         .tos-toc {
-          background: #FFFFFF;
-          border: 1px solid #E2E8F0;
+          background: #F3F5F8;
+          border: 1px solid #E4E8EE;
           border-radius: 14px;
           padding: 20px 24px;
           margin-bottom: 40px;
@@ -185,7 +185,7 @@ export default function TermsPage() {
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 0.06em;
-          color: #0D9488;
+          color: #0F2347;
           margin: 0 0 12px;
         }
 
@@ -201,13 +201,13 @@ export default function TermsPage() {
         .tos-toc-list a {
           font-size: 14px;
           font-weight: 600;
-          color: #475569;
+          color: #4B5A75;
           text-decoration: none;
           line-height: 1.5;
           transition: color 0.15s ease;
         }
 
-        .tos-toc-list a:hover { color: #0D9488; }
+        .tos-toc-list a:hover { color: #EA580C; }
 
         .tos-section {
           margin-bottom: 36px;
@@ -218,14 +218,14 @@ export default function TermsPage() {
           font-size: 19px;
           font-weight: 800;
           letter-spacing: -0.01em;
-          color: #0F172A;
+          color: #14213D;
           margin: 0 0 12px;
         }
 
         .tos-section p {
           font-size: 15px;
           line-height: 1.75;
-          color: #334155;
+          color: #4B5A75;
           margin: 0 0 12px;
         }
 
@@ -234,7 +234,7 @@ export default function TermsPage() {
         .tos-footer {
           margin-top: 48px;
           padding-top: 28px;
-          border-top: 1px solid #E2E8F0;
+          border-top: 1px solid #E4E8EE;
           display: flex;
           flex-wrap: wrap;
           gap: 16px;
@@ -244,7 +244,7 @@ export default function TermsPage() {
 
         .tos-footer-text {
           font-size: 13.5px;
-          color: #64748B;
+          color: #7D8797;
           font-weight: 500;
         }
 
@@ -256,7 +256,7 @@ export default function TermsPage() {
         .tos-footer-links a {
           font-size: 13.5px;
           font-weight: 600;
-          color: #0D9488;
+          color: #0F2347;
           text-decoration: none;
         }
 

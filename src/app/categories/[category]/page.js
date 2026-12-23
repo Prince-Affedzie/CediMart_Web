@@ -5,8 +5,8 @@ import { Suspense, useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import {
-  Search, ChevronRight, X, MapPin, ArrowUpDown, ChevronDown,
-  Package, SlidersHorizontal, Star
+  Search, ChevronRight, ChevronDown, X, MapPin, Package,
+  ArrowLeft, ArrowRight, ArrowUp, LayoutGrid, Tag as TagIcon,
 } from 'lucide-react';
 import { getProductsByCategory } from '@/apis/productApi';
 
@@ -22,28 +22,33 @@ import './category.css';
 
 const PAGE_LIMIT = 20;
 
+// Subcategory icon: supports a lucide component, an emoji string, or a fallback.
+function TileIcon({ icon, Fallback }) {
+  if (typeof icon === 'string' && icon) {
+    return <span className="cat-tile-emoji" aria-hidden="true">{icon}</span>;
+  }
+  const Icon = icon || Fallback;
+  return <Icon size={26} strokeWidth={2} />;
+}
+
 // ─── Loading fallback for the Suspense boundary ────────────────────────────
-// Covers the brief moment before useSearchParams resolves on the client.
 function CategoryPageSkeleton() {
   return (
     <div className="cat-page">
-      <section className="cat-hero">
-        <div className="cat-hero-bg" />
-        <div className="cat-hero-inner">
-          <div className="cat-hero-title-row">
-            <div className="cat-hero-icon-badge" />
-            <div>
-              <h1 className="cat-hero-title">&nbsp;</h1>
-              <p className="cat-hero-sub">Loading listings…</p>
+      <div className="cat-container">
+        <div className="cat-head">
+          <div className="cat-head-row">
+            <div className="cat-back cat-sk" />
+            <div className="cat-head-text">
+              <div className="cat-sk" style={{ width: 200, height: 28 }} />
+              <div className="cat-sk" style={{ width: 140, height: 14, marginTop: 8 }} />
             </div>
           </div>
         </div>
-      </section>
-      <main className="cat-main">
-        <div className="cat-grid">
+        <div className="cat-grid" style={{ marginTop: 24 }}>
           {[...Array(12)].map((_, i) => <SkeletonCard key={i} />)}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
@@ -79,7 +84,15 @@ function CategoryPageContent() {
   const [page, setPage] = useState(parseInt(searchParams.get('page')) || 1);
   const [search, setSearch] = useState(searchParams.get('q') || '');
   const [searchInput, setSearchInput] = useState(searchParams.get('q') || '');
-  const [showSearch, setShowSearch] = useState(!!searchParams.get('q'));
+  const [showTop, setShowTop] = useState(false);
+
+  // ── Back-to-top button ────────────────────────────────────────────────
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 700);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // ── Sync filters to URL ───────────────────────────────────────────────
   const syncURL = useCallback((overrides = {}) => {
@@ -131,6 +144,11 @@ function CategoryPageContent() {
   useEffect(() => { fetchProducts(); }, [fetchProducts]);
 
   // ── Handlers ──────────────────────────────────────────────────────────
+  const scrollToGrid = () => {
+    const anchor = document.getElementById('category-grid-anchor');
+    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
     const next = searchInput.trim();
@@ -153,8 +171,8 @@ function CategoryPageContent() {
     syncURL({ campus: next, page: '1' });
   };
 
-  const handleSortChange = (e) => {
-    const next = e.target.value;
+  const handleSortPick = (next) => {
+    if (next === sort) return;
     setSort(next);
     setPage(1);
     syncURL({ sort: next, page: '1' });
@@ -163,9 +181,7 @@ function CategoryPageContent() {
   const handlePageChange = (next) => {
     setPage(next);
     syncURL({ page: next.toString() });
-    // Scroll to top of grid
-    const anchor = document.getElementById('category-grid-anchor');
-    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToGrid();
   };
 
   const clearSearch = () => {
@@ -193,26 +209,21 @@ function CategoryPageContent() {
 
   const activeCampusLabel = CAMPUS_OPTIONS.find((c) => c.value === campus)?.label;
   const hasFilters = !!(activeSub || campus || search);
-  const activeFilterCount = [activeSub, campus, search].filter(Boolean).length;
+  const showBanner = !hasFilters && page === 1;
+  const label = catObj?.label || category;
 
   const crumbs = [
     { label: 'Home', href: '/' },
     { label: 'Listings', href: '/listings' },
-    { label: catObj?.label || category },
+    { label },
     ...(activeSubObj ? [{ label: activeSubObj.label }] : []),
   ];
 
-  // Category hero gradient colors — fall back to brand teal
-  const heroColor = catObj?.color || '#0D9488';
-
   return (
-    <div className="cat-page" style={{ '--cat-color': heroColor }}>
-      {/* ── Category Hero ── */}
-      <section className="cat-hero">
-        <div className="cat-hero-bg" />
-        {CatIcon && <CatIcon className="cat-hero-decor" size={180} strokeWidth={0.8} />}
-
-        <div className="cat-hero-inner">
+    <div className="cat-page">
+      <div className="cat-container">
+        {/* ── Header: back, title, subtitle, search ── */}
+        <header className="cat-head">
           <nav className="cat-breadcrumb" aria-label="Breadcrumb">
             {crumbs.map((crumb, i) => (
               <span key={i} className="cat-breadcrumb-item">
@@ -226,13 +237,19 @@ function CategoryPageContent() {
             ))}
           </nav>
 
-          <div className="cat-hero-title-row">
-            <div className="cat-hero-icon-badge">
-              {CatIcon && <CatIcon size={26} strokeWidth={2.2} />}
-            </div>
-            <div>
-              <h1 className="cat-hero-title">{catObj?.label || category}</h1>
-              <p className="cat-hero-sub">
+          <div className="cat-head-row">
+            <button
+              type="button"
+              className="cat-back"
+              onClick={() => router.back()}
+              aria-label="Go back"
+            >
+              <ArrowLeft size={20} strokeWidth={2.2} />
+            </button>
+
+            <div className="cat-head-text">
+              <h1 className="cat-title">{label}</h1>
+              <p className="cat-sub">
                 {loading
                   ? 'Loading listings…'
                   : `${total.toLocaleString()} listing${total !== 1 ? 's' : ''} available${
@@ -240,41 +257,104 @@ function CategoryPageContent() {
                     }`}
               </p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Sticky Filter Bar ── */}
-      <div className="cat-toolbar">
-        <div className="cat-toolbar-inner">
-          {/* Search */}
-          <form className="cat-search-form" onSubmit={handleSearch}>
-            <span className="cat-search-icon-wrap">
-              <Search size={16} strokeWidth={2} />
-            </span>
-            <input
-              className="cat-search-input"
-              placeholder={`Search in ${catObj?.label || category}…`}
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              aria-label={`Search in ${catObj?.label || category}`}
-            />
-            {searchInput && (
+            <form className="cat-search-form" onSubmit={handleSearch}>
+              <span className="cat-search-icon-wrap">
+                <Search size={16} strokeWidth={2} />
+              </span>
+              <input
+                className="cat-search-input"
+                placeholder={`Search in ${label}…`}
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                aria-label={`Search in ${label}`}
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  className="cat-search-clear"
+                  onClick={() => { setSearchInput(''); if (search) clearSearch(); }}
+                  aria-label="Clear search"
+                >
+                  <X size={14} strokeWidth={2.5} />
+                </button>
+              )}
+              <button type="submit" className="cat-search-btn">Search</button>
+            </form>
+          </div>
+        </header>
+
+        {/* ── Promo banner ── */}
+        {showBanner && (
+          <section className="cat-banner" aria-label={`${label} promotion`}>
+            {CatIcon && <CatIcon className="cat-banner-decor" size={220} strokeWidth={0.7} />}
+            <div className="cat-banner-copy">
+              <h2 className="cat-banner-title">
+                Great deals on <span>{label}</span>
+              </h2>
+              <p className="cat-banner-text">
+                Trusted sellers, secure escrow payments and delivery across Ghana.
+              </p>
+              <button type="button" className="cat-banner-btn" onClick={scrollToGrid}>
+                Shop the Collection <ArrowRight size={16} strokeWidth={2.4} />
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* ── Subcategory tiles ── */}
+        {subcategories.length > 0 && (
+          <section className="cat-tiles-wrap" aria-label="Subcategories">
+            <div className="cat-tiles">
               <button
                 type="button"
-                className="cat-search-clear"
-                onClick={() => { setSearchInput(''); if (search) clearSearch(); }}
-                aria-label="Clear search"
+                className={`cat-tile ${!activeSub ? 'active' : ''}`}
+                onClick={() => handleSubChange('')}
+                aria-pressed={!activeSub}
               >
-                <X size={14} strokeWidth={2.5} />
+                <span className="cat-tile-icon"><LayoutGrid size={26} strokeWidth={2} /></span>
+                <span className="cat-tile-label">All</span>
               </button>
-            )}
-            <button type="submit" className="cat-search-btn">Search</button>
-          </form>
+              {subcategories.map((sub) => {
+                const key = sub.id || sub.key;
+                const isActive = activeSub === key;
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    className={`cat-tile ${isActive ? 'active' : ''}`}
+                    onClick={() => handleSubChange(key)}
+                    aria-pressed={isActive}
+                  >
+                    <span className="cat-tile-icon">
+                      <TileIcon icon={sub.icon} Fallback={CatIcon || TagIcon} />
+                    </span>
+                    <span className="cat-tile-label">{sub.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
-          {/* Campus select */}
+        {/* ── Sort pills + campus filter ── */}
+        <div className="cat-filterbar">
+          <div className="cat-pills" role="group" aria-label="Sort listings">
+            {SORT_OPTIONS.map((o) => (
+              <button
+                type="button"
+                key={o.value}
+                className={`cat-pill ${sort === o.value ? 'active' : ''}`}
+                onClick={() => handleSortPick(o.value)}
+                aria-pressed={sort === o.value}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+
           <div className="cat-select-wrap">
-            <span className="cat-select-icon"><MapPin size={13} strokeWidth={2} /></span>
+            <span className="cat-select-icon"><MapPin size={14} strokeWidth={2} /></span>
             <select
               className="cat-select"
               value={campus}
@@ -285,54 +365,11 @@ function CategoryPageContent() {
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
-            <span className="cat-select-chevron"><ChevronDown size={13} strokeWidth={2} /></span>
-          </div>
-
-          {/* Sort select */}
-          <div className="cat-select-wrap">
-            <span className="cat-select-icon"><ArrowUpDown size={13} strokeWidth={2} /></span>
-            <select
-              className="cat-select"
-              value={sort}
-              onChange={handleSortChange}
-              aria-label="Sort by"
-            >
-              {SORT_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-            <span className="cat-select-chevron"><ChevronDown size={13} strokeWidth={2} /></span>
+            <span className="cat-select-chevron"><ChevronDown size={14} strokeWidth={2} /></span>
           </div>
         </div>
 
-        {/* Subcategory strip */}
-        {subcategories.length > 0 && (
-          <div className="cat-subcat-strip">
-            <div className="cat-subcat-scroll">
-              <button
-                className={`cat-subcat-chip ${!activeSub ? 'active' : ''}`}
-                onClick={() => handleSubChange('')}
-              >
-                All
-              </button>
-              {subcategories.map((sub) => {
-                const key = sub.id || sub.key;
-                const isActive = activeSub === key;
-                return (
-                  <button
-                    key={key}
-                    className={`cat-subcat-chip ${isActive ? 'active' : ''}`}
-                    onClick={() => handleSubChange(key)}
-                  >
-                    {sub.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Active filters row */}
+        {/* ── Active filters ── */}
         {hasFilters && (
           <div className="cat-active-filters">
             {activeSubObj && (
@@ -361,7 +398,7 @@ function CategoryPageContent() {
             )}
             {search && (
               <span className="cat-filter-pill">
-                <Search size={11} strokeWidth={2} /> "{search}"
+                <Search size={11} strokeWidth={2} /> “{search}”
                 <button
                   className="cat-filter-pill-x"
                   onClick={clearSearch}
@@ -376,49 +413,55 @@ function CategoryPageContent() {
             </button>
           </div>
         )}
+
+        {/* ── Results ── */}
+        <main className="cat-main">
+          <div id="category-grid-anchor" className="cat-result-meta">
+            <h2 className="cat-result-title">
+              {activeSubObj ? activeSubObj.label : label}
+            </h2>
+            <span className="cat-result-count">
+              {loading ? '—' : `${total.toLocaleString()} item${total !== 1 ? 's' : ''}`}
+            </span>
+          </div>
+
+          {loading ? (
+            <div className="cat-grid">
+              {[...Array(12)].map((_, i) => <SkeletonCard key={i} />)}
+            </div>
+          ) : products.length === 0 ? (
+            <div className="cat-empty">
+              <div className="cat-empty-icon">
+                <Package size={44} strokeWidth={1.5} />
+              </div>
+              <h3>No listings found</h3>
+              <p>Try a different subcategory, campus, or search term.</p>
+              {hasFilters && (
+                <button className="cat-empty-reset" onClick={clearAllFilters}>
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="cat-grid">
+              {products.map((p, i) => <ProductCard key={p._id || i} product={p} index={i} />)}
+            </div>
+          )}
+
+          <Pagination page={page} totalPages={loading ? 1 : totalPages} onPageChange={handlePageChange} />
+        </main>
       </div>
 
-      {/* ── Main Content ── */}
-      <main className="cat-main">
-        <div id="category-grid-anchor" style={{ position: 'relative', top: -100 }} />
-
-        {/* Result meta */}
-        <div className="cat-result-meta">
-          <h2 className="cat-result-title">
-            {activeSubObj ? activeSubObj.label : catObj?.label || category}
-          </h2>
-          <span className="cat-result-count">
-            {loading ? '—' : `${total.toLocaleString()} item${total !== 1 ? 's' : ''}`}
-          </span>
-        </div>
-
-        {/* Grid */}
-        {loading ? (
-          <div className="cat-grid">
-            {[...Array(12)].map((_, i) => <SkeletonCard key={i} />)}
-          </div>
-        ) : products.length === 0 ? (
-          <div className="cat-empty">
-            <div className="cat-empty-icon">
-              <Package size={44} strokeWidth={1.5} />
-            </div>
-            <h3>No listings found</h3>
-            <p>Try a different subcategory, campus, or search term.</p>
-            {hasFilters && (
-              <button className="cat-empty-reset" onClick={clearAllFilters}>
-                Clear filters
-              </button>
-            )}
-          </div>
-        ) : (
-          <div className="cat-grid">
-            {products.map((p, i) => <ProductCard key={p._id || i} product={p} />)}
-          </div>
-        )}
-
-        {/* Pagination */}
-        <Pagination page={page} totalPages={loading ? 1 : totalPages} onPageChange={handlePageChange} />
-      </main>
+      {/* Back to top */}
+      <button
+        type="button"
+        className={`cat-top-btn ${showTop ? 'is-visible' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        tabIndex={showTop ? 0 : -1}
+      >
+        <ArrowUp size={20} strokeWidth={2.4} />
+      </button>
     </div>
   );
 }

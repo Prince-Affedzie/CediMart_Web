@@ -23,21 +23,21 @@
   height: 48px;
   padding: 0 18px 0 14px;
 
-  background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+  background: linear-gradient(135deg, #0F2347 0%, #1B3566 100%);
   color: #FFFFFF;
-  border: 2px solid #FFFFFF;
+  border: 2px solid #FDF6EC;
   border-radius: 999px;
 
   text-decoration: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: inherit; /* Inter from the root layout */
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -.1px;
   white-space: nowrap;
 
   box-shadow:
-    0 8px 22px rgba(13, 148, 136, 0.32),
-    0 3px 8px rgba(15, 23, 42, 0.10);
+    0 8px 22px rgba(15, 35, 71, 0.32),
+    0 3px 8px rgba(15, 35, 71, 0.14);
 
   transition:
     transform .2s ease,
@@ -47,14 +47,19 @@
 
 .vs-fab:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+  background: linear-gradient(135deg, #1B3566 0%, #264780 100%);
   box-shadow:
-    0 12px 28px rgba(13, 148, 136, 0.4),
-    0 4px 10px rgba(15, 23, 42, 0.12);
+    0 12px 28px rgba(15, 35, 71, 0.4),
+    0 4px 10px rgba(15, 35, 71, 0.16);
 }
 
 .vs-fab:active {
   transform: translateY(0);
+}
+
+.vs-fab:focus-visible {
+  outline: 3px solid #EA580C;
+  outline-offset: 3px;
 }
 
 /* ── Pulsing halo behind the button ── */
@@ -62,22 +67,17 @@
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  background: #0D9488;
-  opacity: .4;
-  animation: vsPulse 2s ease-out infinite;
+  background: #0F2347;
+  opacity: .3;
+  animation: vsPulse 2.4s ease-out infinite;
   pointer-events: none;
   z-index: -1;
+  transform-origin: center; /* keeps it centred on Safari */
 }
 
 @keyframes vsPulse {
-  0%   { transform: scale(1);    opacity: .4; }
+  0%   { transform: scale(1);    opacity: .3; }
   100% { transform: scale(1.14); opacity: 0;  }
-}
-
-/*  The halo scales a rounded rectangle, which is fine visually, but on
-    Safari the transform-origin can make it look off-centre. Force it: */
-.vs-fab-halo {
-  transform-origin: center;
 }
 
 /* ── Icon ── */
@@ -95,21 +95,21 @@
   line-height: 1;
 }
 
-/* ── Sparkle badge on the top-right ── */
+/* ── Sparkle badge on the top-right: the one orange accent ── */
 .vs-fab-sparkle {
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: -4px;
+  right: -4px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #F97316;
+  background: #EA580C;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+  border: 2px solid #FDF6EC;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
   z-index: 2;
 }
 
@@ -126,14 +126,19 @@
     bottom: 140px;
   }
   .vs-fab-icon { width: 16px; height: 16px; }
-  .vs-fab-sparkle { width: 16px; height: 16px; top: -2px; right: -2px; }
+  .vs-fab-sparkle { width: 16px; height: 16px; top: -3px; right: -3px; }
 }
 
-/*  Very small phones: keep the pill short so it doesn't dominate the
-    corner. Still shows the label, just tighter. */
+/* Very small phones: keep the pill short so it doesn't dominate the corner */
 @media (max-width: 380px) {
   .vs-fab {
     padding: 0 12px 0 10px;
     font-size: 12px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-fab { transition: none; }
+  .vs-fab:hover { transform: none; }
+  .vs-fab-halo { animation: none; opacity: 0; }
 }

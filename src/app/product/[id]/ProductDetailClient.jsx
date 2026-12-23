@@ -42,29 +42,29 @@ import './product-detail.css';
 
 // ─── Design Tokens (aligned with mobile app C palette) ─────────────────────────
 const C = {
-  bg:           '#F8FAFC',
+  bg:           '#FFFFFF',
   surface:      '#FFFFFF',
-  elev:         '#F1F5F9',
-  t1:           '#0F172A',
-  t2:           '#475569',
-  t3:           '#94A3B8',
-  brand:        '#0D9488',
-  brandL:       '#14B8A6',
-  brandD:       '#0F766E',
-  brandBg:      '#F0FDFA',
-  brandBorder:  '#99F6E4',
-  accent:       '#F97316',
-  accentBg:     '#FFF7ED',
-  accentBorder: '#FED7AA',
-  success:      '#059669',
+  elev:         '#F3F5F8',
+  t1:           '#14213D',
+  t2:           '#4B5A75',
+  t3:           '#7D8797',
+  brand:        '#0F2347',   // navy
+  brandL:       '#1B3566',
+  brandD:       '#0A1833',
+  brandBg:      '#F3F5F8',
+  brandBorder:  '#D9DFE8',
+  accent:       '#EA580C',   // orange
+  accentBg:     '#FFF1E3',
+  accentBorder: '#FBD5B0',
+  success:      '#16A34A',
   successBg:    '#ECFDF5',
   successBorder:'#A7F3D0',
   danger:       '#DC2626',
   dangerBg:     '#FEF2F2',
   dangerBorder: '#FECACA',
-  info:         '#0284C7',
-  infoBg:       '#F0F9FF',
-  infoBorder:   '#BAE6FD',
+  info:         '#0F2347',   // was blue, now navy
+  infoBg:       '#F3F5F8',
+  infoBorder:   '#D9DFE8',
   white:        '#FFFFFF',
 };
 

@@ -21,30 +21,34 @@ import {
   MessageSquare
 } from 'lucide-react';
 
-// ─── Teal + Coral Design Tokens ────────────────────────────────────────────
+// ─── Navy + Orange Design Tokens ────────────────────────────────────────────
 const C = {
-  void:       '#F8FAFC',
-  surf:       '#FFFFFF',
-  elev:       '#F1F5F9',
-  border:     '#E2E8F0',
-  brand:      '#0D9488',
-  brandL:     '#14B8A6',
-  brandD:     '#0F766E',
-  brandBg:    '#F0FDFA',
-  brandBorder:'#99F6E4',
-  accent:     '#F97316',
+  void:       '#FFFFFF',   // page background
+  surf:       '#FFFFFF',   // cards
+  elev:       '#F3F5F8',   // elevated surfaces
+  border:     '#E4E8EE',   // hairlines
+
+  brand:      '#0F2347',   // navy
+  brandL:     '#1B3566',   // navy-2
+  brandD:     '#0F2347',   // navy (deep)
+  brandBg:    'rgba(15, 35, 71, 0.06)', // navy-dim
+  brandBorder:'#E4E8EE',
+
+  accent:     '#EA580C',   // orange
   accentBg:   '#FFF7ED',
   accentBorder:'#FED7AA',
+
   success:    '#059669',
   successBg:  '#ECFDF5',
-  danger:     '#DC2626',
+  danger:     '#DC2626',   // coral
   dangerBg:   '#FEF2F2',
   dangerBorder:'#FECACA',
   info:       '#0284C7',
   infoBg:     '#F0F9FF',
-  white:      '#0F172A',
-  off:        '#475569',
-  muted:      '#94A3B8',
+
+  white:      '#14213D',   // main text
+  off:        '#4B5A75',   // secondary text
+  muted:      '#7D8797',   // tertiary text
 };
 
 // ─── Scroll-reveal hook ────────────────────────────────────────────────────
@@ -124,8 +128,8 @@ export default function ContactPage() {
         {/* ══════════════════════ HERO ══════════════════════ */}
         <section ref={heroRef} className="ct-hero">
           <div className="ct-hero-bg">
-            <div className="ct-hero-orb" style={{ top: '-20%', left: '-5%', background: `radial-gradient(circle, rgba(13,148,136,.08), transparent)` }} />
-            <div className="ct-hero-orb" style={{ bottom: '-15%', right: '-5%', background: `radial-gradient(circle, rgba(249,115,22,.06), transparent)` }} />
+            <div className="ct-hero-orb" style={{ top: '-20%', left: '-5%', background: `radial-gradient(circle, rgba(15,35,71,.08), transparent)` }} />
+            <div className="ct-hero-orb" style={{ bottom: '-15%', right: '-5%', background: `radial-gradient(circle, rgba(234,88,12,.06), transparent)` }} />
           </div>
           
           <div className={`ct-hero-content reveal ${heroVis ? 'shown' : ''}`}>
@@ -320,19 +324,19 @@ const contactStyles = `
   .ct-hero-orb { position: absolute; width: 400px; height: 400px; border-radius: 50%; filter: blur(80px); }
   .ct-hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
   .ct-hero-icon { margin-bottom: 20px; display: flex; justify-content: center; }
-  .ct-hero-title { font-size: clamp(32px,5vw,56px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 14px; }
+  .ct-hero-title { font-size: clamp(32px,5vw,56px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 14px; color: ${C.white}; }
   .ct-hero-subtitle { font-size: clamp(14px,2vw,17px); color: ${C.off}; line-height: 1.7; }
 
   .ct-section { padding: clamp(32px,5vw,60px) clamp(20px,5vw,80px); }
   .ct-section-inner { max-width: 1100px; margin: 0 auto; }
   .ct-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: ${C.muted}; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
-  .ct-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 14px; }
+  .ct-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 14px; color: ${C.white}; }
 
   .ct-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px,5vw,60px); align-items: start; }
   @media (max-width: 768px) { .ct-grid { grid-template-columns: 1fr; } }
 
-  .ct-form-wrap { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 24px; padding: clamp(24px,4vw,40px); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-  .ct-form-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .ct-form-wrap { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 24px; padding: clamp(24px,4vw,40px); box-shadow: 0 2px 8px rgba(15,35,71,.04); }
+  .ct-form-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: ${C.white}; }
   .ct-form-subtitle { font-size: 14px; color: ${C.off}; margin-bottom: 24px; }
   .ct-form { display: flex; flex-direction: column; gap: 16px; }
   .ct-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -341,28 +345,28 @@ const contactStyles = `
   .ct-label { font-size: 13px; font-weight: 600; color: ${C.off}; }
   .ct-required { color: ${C.danger}; }
   .ct-input { background: ${C.elev}; border: 1.5px solid ${C.border}; border-radius: 12px; padding: 12px 16px; color: ${C.white}; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; outline: none; transition: all .2s; }
-  .ct-input:focus { border-color: ${C.brand}; box-shadow: 0 0 0 3px rgba(13,148,136,.1); }
+  .ct-input:focus { border-color: ${C.brand}; box-shadow: 0 0 0 3px rgba(15,35,71,.1); }
   .ct-input::placeholder { color: ${C.muted}; }
-  .ct-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394A3B8' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+  .ct-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237D8797' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
   .ct-textarea { resize: vertical; min-height: 120px; }
   .ct-error { background: ${C.dangerBg}; border: 1px solid ${C.dangerBorder}; color: ${C.danger}; font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 10px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
   .ct-submit-btn { background: ${C.brand}; color: #fff; font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 14px; border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all .22s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start; }
-  .ct-submit-btn:hover:not(:disabled) { background: ${C.brandD}; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,.25); }
+  .ct-submit-btn:hover:not(:disabled) { background: ${C.brandD}; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,35,71,.25); }
   .ct-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
   .ct-spinner { animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .ct-success { text-align: center; padding: 20px 0; }
   .ct-success-icon { margin-bottom: 16px; display: flex; justify-content: center; }
-  .ct-success h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .ct-success h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: ${C.white}; }
   .ct-success p { font-size: 14px; color: ${C.off}; margin-bottom: 24px; }
 
   .ct-info-wrap { display: flex; flex-direction: column; gap: 24px; }
-  .ct-info-section { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 24px; padding: clamp(20px,3vw,28px); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .ct-info-section { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 24px; padding: clamp(20px,3vw,28px); box-shadow: 0 2px 8px rgba(15,35,71,.04); }
   .ct-info-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; color: ${C.off}; text-transform: uppercase; letter-spacing: 0.05em; }
   .ct-info-cards { display: flex; flex-direction: column; gap: 10px; }
   .ct-info-card { display: flex; align-items: center; gap: 14px; padding: 14px; background: ${C.elev}; border: 1px solid ${C.border}; border-radius: 14px; text-decoration: none; transition: all .2s; }
-  .ct-info-card:hover { border-color: ${C.brand}; transform: translateX(3px); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .ct-info-card:hover { border-color: ${C.brand}; transform: translateX(3px); box-shadow: 0 4px 16px rgba(15,35,71,.08); }
   .ct-info-icon { flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: ${C.surf}; border-radius: 12px; }
   .ct-info-content { display: flex; flex-direction: column; min-width: 0; }
   .ct-info-label { font-size: 10px; font-weight: 700; color: ${C.muted}; text-transform: uppercase; letter-spacing: 0.08em; }

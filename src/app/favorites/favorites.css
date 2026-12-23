@@ -2,25 +2,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
 .fv-page {
-  --fv-bg:        #F8FAFC;
+  /* ── New CediMart palette ── */
+  --fv-bg:        #FFFFFF;
   --fv-surface:   #FFFFFF;
-  --fv-elev:      #F1F5F9;
-  --fv-border:    #E2E8F0;
+  --fv-elev:      #F3F5F8;
+  --fv-border:    #E4E8EE;
 
-  --fv-brand:     #0D9488;
-  --fv-brand-l:   #14B8A6;
-  --fv-brand-d:   #0F766E;
-  --fv-brand-bg:  #F0FDFA;
-  --fv-brand-border: #99F6E4;
+  --fv-brand:         #0F2347;
+  --fv-brand-l:       #1B3566;
+  --fv-brand-d:       #0F2347;
+  --fv-brand-bg:      rgba(15, 35, 71, 0.06);
+  --fv-brand-border:  #E4E8EE;
 
   --fv-success:   #059669;
   --fv-success-bg:#ECFDF5;
   --fv-danger:    #DC2626;
   --fv-danger-bg: #FEF2F2;
 
-  --fv-t1:        #0F172A;
-  --fv-t2:        #475569;
-  --fv-t3:        #94A3B8;
+  --fv-t1:        #14213D;
+  --fv-t2:        #4B5A75;
+  --fv-t3:        #7D8797;
 
   min-height: 100vh;
   background: var(--fv-bg);
@@ -50,19 +51,19 @@
   height: 40px;
   border-radius: 20px;
   background: var(--fv-surface);
-  border: 1px solid #EEEEEE;
+  border: 1px solid var(--fv-border);
   color: var(--fv-t1);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  box-shadow: 0 2px 6px rgba(15,35,71,0.06);
   transition: transform .18s, box-shadow .18s, color .18s, background .18s;
 }
 .fv-nav-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(15,23,42,0.08);
+  box-shadow: 0 6px 14px rgba(15,35,71,0.08);
 }
 .fv-nav-btn:disabled { cursor: not-allowed; opacity: 0.6; }
 .fv-nav-btn-danger {
@@ -87,14 +88,14 @@
   justify-content: space-between;
   gap: 12px;
   background: var(--fv-surface);
-  border: 1px solid #F0F0F0;
+  border: 1px solid var(--fv-border);
   border-radius: 14px;
   padding: 12px 16px;
   margin-bottom: 18px;
   font-size: 13.5px;
   color: var(--fv-t2);
   font-weight: 500;
-  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  box-shadow: 0 2px 8px rgba(15,35,71,0.03);
 }
 .fv-stats-muted {
   color: var(--fv-t3);
@@ -140,7 +141,7 @@
 /* ── Card ── */
 .fv-card {
   background: var(--fv-surface);
-  border: 1px solid #F0F0F0;
+  border: 1px solid var(--fv-border);
   border-radius: 14px;
   overflow: hidden;
   display: flex;
@@ -149,8 +150,8 @@
 }
 .fv-card:hover {
   transform: translateY(-3px);
-  border-color: var(--fv-brand-border);
-  box-shadow: 0 14px 30px -12px rgba(13,148,136,0.18);
+  border-color: var(--fv-brand);
+  box-shadow: 0 14px 30px -12px rgba(15,35,71,0.18);
 }
 .fv-card.is-placeholder {
   opacity: 0.75;
@@ -201,7 +202,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(15,23,42,0.15);
+  box-shadow: 0 3px 10px rgba(15,35,71,0.15);
   transition: transform .18s, background .18s;
   z-index: 2;
   padding: 0;
@@ -219,7 +220,7 @@
 .fv-placeholder-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15,23,42,0.28);
+  background: rgba(15,35,71,0.28);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -330,14 +331,14 @@
   text-align: center;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 18px 40px -18px rgba(15,23,42,0.12);
+  box-shadow: 0 4px 12px rgba(15,35,71,0.06), 0 18px 40px -18px rgba(15,35,71,0.12);
 }
 .fv-prompt-icon {
   width: 96px;
   height: 96px;
   border-radius: 48px;
   background: var(--fv-brand-bg);
-  color: var(--fv-brand-border);
+  color: var(--fv-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -376,7 +377,7 @@
 .fv-btn-primary {
   background: var(--fv-brand);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(13,148,136,0.24);
+  box-shadow: 0 6px 16px rgba(15,35,71,0.24);
 }
 .fv-btn-primary:hover {
   filter: brightness(1.06);
@@ -423,7 +424,7 @@
   font-weight: 600;
   padding: 11px 20px;
   border-radius: 100px;
-  box-shadow: 0 10px 26px rgba(13,148,136,0.32);
+  box-shadow: 0 10px 26px rgba(15,35,71,0.32);
   z-index: 1200;
   text-align: center;
   animation: fvFadeIn .25s ease;

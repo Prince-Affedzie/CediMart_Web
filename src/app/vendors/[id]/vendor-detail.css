@@ -1,39 +1,47 @@
 /* src/app/vendors/[id]/vendor-detail.css */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
 .vdt-page {
-  --void: #F8FAFC;
+  /* Navy / orange / white */
+  --void: #FFFFFF;
   --surf: #FFFFFF;
-  --elev: #F1F5F9;
-  --border: #F1F5F9;
-  --border-strong: #E2E8F0;
-  --brand: #0D9488;
-  --brand-l: #14B8A6;
-  --brand-d: #0F766E;
-  --brand-dim: rgba(13,148,136,0.08);
-  --brand-border: rgba(13,148,136,0.22);
-  --accent: #F97316;
-  --accent-dim: rgba(249,115,22,0.08);
+  --elev: #F3F5F8;
+  --border: #EEF1F5;
+  --border-strong: #E4E8EE;
+
+  /* Navy: old --brand names kept so every rule below still works */
+  --brand: #0F2347;
+  --brand-l: #1B3566;
+  --brand-d: #0A1833;
+  --brand-dim: rgba(15, 35, 71, 0.06);
+  --brand-border: rgba(15, 35, 71, 0.22);
+
+  /* Orange: price, sale and rating only */
+  --accent: #EA580C;
+  --accent-dim: rgba(234, 88, 12, 0.08);
+
   --coral: #DC2626;
-  --gold: #F59E0B;
-  --info: #0284C7;
-  --info-dim: #F0F9FF;
-  --success: #059669;
+  --success: #16A34A;
   --success-dim: #ECFDF5;
-  --text: #0F172A;
-  --off: #475569;
-  --muted: #94A3B8;
+  --text: #14213D;
+  --off: #4B5A75;
+  --muted: #7D8797;
 
   --gutter: clamp(16px, 4vw, 40px);
 
   min-height: 100vh;
   background: var(--void);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family: inherit; /* Inter from the root layout */
   overflow-x: hidden;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+.vdt-page *, .vdt-page *::before, .vdt-page *::after { box-sizing: border-box; }
+
+.vdt-page a:focus-visible,
+.vdt-page button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 
 @keyframes vdtFadeUp {
   from { opacity: 0; transform: translateY(10px); }
@@ -52,11 +60,13 @@
 
 /* ═════════════════════════════════════════════════════════════════════
    HERO BANNER
+   --cat-color / --cat-color-dark can be set inline by the page; the
+   fallbacks below make the hero navy when they aren't.
    ═════════════════════════════════════════════════════════════════════ */
 .vdt-hero {
   position: relative;
   height: clamp(180px, 24vw, 260px);
-  background: var(--cat-color);
+  background: var(--cat-color, #0F2347);
   overflow: hidden;
 }
 
@@ -65,14 +75,14 @@
 .vdt-hero-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--cat-color) 0%, var(--cat-color-dark) 100%);
+  background: linear-gradient(135deg, var(--cat-color, #0F2347) 0%, var(--cat-color-dark, #0A1833) 100%);
 }
 
 .vdt-hero-scrim-top {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 100px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent);
+  background: linear-gradient(180deg, rgba(10, 24, 51, 0.5), transparent);
   pointer-events: none;
 }
 
@@ -80,7 +90,7 @@
   position: absolute;
   bottom: 0; left: 0; right: 0;
   height: 90px;
-  background: linear-gradient(0deg, rgba(10,30,18,0.4), transparent);
+  background: linear-gradient(0deg, rgba(10, 24, 51, 0.4), transparent);
   pointer-events: none;
 }
 
@@ -99,9 +109,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(10, 24, 51, 0.4);
   backdrop-filter: blur(6px);
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
   display: flex;
   align-items: center;
@@ -110,10 +120,11 @@
   transition: background .18s, transform .18s;
 }
 .vdt-circle-btn:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(10, 24, 51, 0.65);
   transform: scale(1.05);
 }
 .vdt-circle-btn:disabled { opacity: 0.6; cursor: wait; }
+.vdt-circle-btn:focus-visible { outline-color: #fff; }
 
 @media (max-width: 640px) {
   .vdt-hero-topbar { top: 12px; }
@@ -139,7 +150,7 @@
   border: 4px solid var(--surf);
   background: var(--surf);
   overflow: hidden;
-  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 10px 24px -8px rgba(15, 35, 71, 0.25);
   flex-shrink: 0;
 }
 
@@ -156,7 +167,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--brand), var(--brand-d));
+  background: linear-gradient(135deg, var(--brand-l), var(--brand));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,18 +200,18 @@
 .vdt-name {
   font-size: clamp(20px, 2.6vw, 24px);
   font-weight: 800;
-  color: var(--text);
+  color: var(--brand);
   margin: 0;
   letter-spacing: -0.4px;
   word-break: break-word;
 }
 
-/* Small inline verification mark — blue, unobtrusive, sits next to the name */
+/* Small inline verification mark: green, the universal trust signal */
 .vdt-verified {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--info);
+  color: var(--success);
   flex-shrink: 0;
   line-height: 0;
 }
@@ -228,14 +239,14 @@
   font-weight: 600;
 }
 .vdt-meta-item svg { flex-shrink: 0; color: var(--muted); }
-.vdt-star { color: var(--gold); }
+.vdt-star { color: var(--accent); }
 .vdt-meta-brand {
   color: var(--brand);
   font-weight: 700;
 }
 .vdt-meta-brand svg { color: var(--brand); }
 
-/* Stats row — full-width card, 2 columns */
+/* Stats row: full-width card */
 .vdt-stats {
   display: flex;
   align-items: center;
@@ -245,7 +256,7 @@
   border: 1px solid var(--border-strong);
   padding: 14px 8px;
   margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 3px rgba(15, 35, 71, 0.04);
 }
 
 .vdt-stat {
@@ -259,7 +270,7 @@
 .vdt-stat strong {
   font-size: 18px;
   font-weight: 800;
-  color: var(--text);
+  color: var(--brand);
   letter-spacing: -0.3px;
   font-variant-numeric: tabular-nums;
 }
@@ -312,7 +323,7 @@
   margin: 0 0 8px;
   font-weight: 500;
 }
-.vdt-info-icon-accent { color: var(--accent); flex-shrink: 0; }
+.vdt-info-icon-accent { color: var(--brand); flex-shrink: 0; }
 .vdt-info-icon-muted { color: var(--muted); flex-shrink: 0; }
 
 /* Bio */
@@ -340,16 +351,18 @@
   cursor: pointer;
   padding: 4px 0;
   margin-top: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color .15s;
 }
-.vdt-bio-toggle:hover { color: var(--brand-d); }
+.vdt-bio-toggle:hover { color: var(--brand-l); }
 
 /* ═════════════════════════════════════════════════════════════════════
    PRODUCTS SECTION
    ═════════════════════════════════════════════════════════════════════ */
 .vdt-products-section {
   padding: 40px 0 80px;
-  background: var(--void);
+  background: var(--elev);
   border-top: 1px solid var(--border-strong);
   margin-top: 32px;
 }
@@ -366,7 +379,7 @@
 .vdt-products-title {
   font-size: clamp(18px, 2.3vw, 22px);
   font-weight: 800;
-  color: var(--text);
+  color: var(--brand);
   letter-spacing: -0.4px;
   margin: 0 0 4px;
 }
@@ -400,7 +413,7 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 8px rgba(15, 35, 71, 0.04);
   transition: transform .22s cubic-bezier(.22,1,.36,1),
               box-shadow .22s,
               border-color .22s;
@@ -408,8 +421,8 @@
 }
 .vdt-product-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.1);
-  border-color: rgba(13, 148, 136, 0.25);
+  box-shadow: 0 14px 32px -8px rgba(15, 35, 71, 0.16);
+  border-color: rgba(15, 35, 71, 0.28);
 }
 
 .vdt-product-img-wrap {
@@ -438,7 +451,7 @@
 .vdt-product-oos {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(10, 24, 51, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -449,17 +462,19 @@
   text-transform: uppercase;
 }
 
+/* Sale badge: orange, like the rest of the site */
 .vdt-product-badge {
   position: absolute;
   top: 9px;
   left: 9px;
-  background: var(--coral);
+  background: var(--accent);
   color: #fff;
   font-size: 10px;
   font-weight: 800;
   padding: 4px 8px;
-  border-radius: 7px;
+  border-radius: 999px;
   letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px -4px rgba(234, 88, 12, 0.6);
 }
 
 .vdt-product-body {
@@ -496,19 +511,20 @@
   gap: 2px;
 }
 
+/* Price is always orange */
 .vdt-product-price {
   font-size: 15px;
   font-weight: 800;
-  color: var(--text);
-  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
   letter-spacing: -0.2px;
+  font-variant-numeric: tabular-nums;
 }
 
 .vdt-product-price-old {
   font-size: 11px;
   color: var(--muted);
   text-decoration: line-through;
-  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -529,7 +545,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--brand-dim);
+  background: var(--elev);
   color: var(--brand);
   display: flex;
   align-items: center;
@@ -539,7 +555,7 @@
 .vdt-empty h3 {
   font-size: 17px;
   font-weight: 800;
-  color: var(--text);
+  color: var(--brand);
   margin: 0 0 6px;
 }
 .vdt-empty p {
@@ -574,7 +590,7 @@
 .vdt-error h2 {
   font-size: 18px;
   font-weight: 800;
-  color: var(--text);
+  color: var(--brand);
   margin: 0;
 }
 .vdt-error p {
@@ -594,24 +610,30 @@
   font-size: 13.5px;
   font-weight: 700;
   padding: 12px 22px;
-  border-radius: 12px;
+  border-radius: 999px;
   cursor: pointer;
   margin-top: 12px;
   transition: background .18s, transform .18s;
 }
 .vdt-error-retry:hover {
-  background: var(--brand-d);
+  background: var(--brand-l);
   transform: translateY(-1px);
 }
 
 /* ═════════════════════════════════════════════════════════════════════
    SKELETON
    ═════════════════════════════════════════════════════════════════════ */
-.vdt-skeleton-banner {
-  height: clamp(180px, 24vw, 260px);
-  background: linear-gradient(90deg, var(--elev) 25%, var(--border-strong) 50%, var(--elev) 75%);
+.vdt-skeleton-banner,
+.vdt-skeleton-avatar,
+.vdt-skeleton-line,
+.vdt-skeleton-stat,
+.vdt-skeleton-card {
+  background: linear-gradient(90deg, var(--elev) 25%, #FAFBFC 50%, var(--elev) 75%);
   background-size: 400% 100%;
   animation: vdtShimmer 1.6s ease-in-out infinite;
+}
+.vdt-skeleton-banner {
+  height: clamp(180px, 24vw, 260px);
 }
 .vdt-skeleton-body {
   max-width: 1200px;
@@ -623,16 +645,10 @@
   height: 96px;
   border-radius: 50%;
   margin-top: -48px;
-  background: linear-gradient(90deg, var(--elev) 25%, var(--border-strong) 50%, var(--elev) 75%);
-  background-size: 400% 100%;
-  animation: vdtShimmer 1.6s ease-in-out infinite;
   border: 4px solid var(--surf);
 }
 .vdt-skeleton-line {
   border-radius: 6px;
-  background: linear-gradient(90deg, var(--elev) 25%, var(--border-strong) 50%, var(--elev) 75%);
-  background-size: 400% 100%;
-  animation: vdtShimmer 1.6s ease-in-out infinite;
 }
 .vdt-skeleton-stats {
   display: grid;
@@ -643,9 +659,6 @@
 .vdt-skeleton-stat {
   height: 60px;
   border-radius: 14px;
-  background: linear-gradient(90deg, var(--elev) 25%, var(--border-strong) 50%, var(--elev) 75%);
-  background-size: 400% 100%;
-  animation: vdtShimmer 1.6s ease-in-out infinite;
 }
 .vdt-skeleton-grid {
   display: grid;
@@ -662,9 +675,6 @@
 .vdt-skeleton-card {
   aspect-ratio: 1 / 1.4;
   border-radius: 16px;
-  background: linear-gradient(90deg, var(--elev) 25%, var(--border-strong) 50%, var(--elev) 75%);
-  background-size: 400% 100%;
-  animation: vdtShimmer 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

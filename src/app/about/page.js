@@ -10,30 +10,34 @@ import {
   Sparkles, Globe, Store, Radio,
 } from 'lucide-react';
 
-// ─── Design Tokens (unchanged) ─────────────────────────────────────────────
+// ─── Navy + Orange Design Tokens ────────────────────────────────────────────
 const C = {
-  void:        '#F8FAFC',
-  surf:        '#FFFFFF',
-  elev:        '#F1F5F9',
-  border:      '#E2E8F0',
-  brand:       '#0D9488',
-  brandL:      '#14B8A6',
-  brandD:      '#0F766E',
-  brandBg:     '#F0FDFA',
-  brandBorder: '#99F6E4',
-  accent:      '#F97316',
+  void:        '#FFFFFF',   // page background
+  surf:        '#FFFFFF',   // cards
+  elev:        '#F3F5F8',   // elevated surfaces
+  border:      '#E4E8EE',   // hairlines
+
+  brand:       '#0F2347',   // navy
+  brandL:      '#1B3566',   // navy-2
+  brandD:      '#0F2347',   // navy (deep)
+  brandBg:     'rgba(15, 35, 71, 0.06)', // navy-dim
+  brandBorder: '#E4E8EE',
+
+  accent:      '#EA580C',   // orange
   accentBg:    '#FFF7ED',
   accentBorder:'#FED7AA',
+
   success:     '#059669',
   successBg:   '#ECFDF5',
-  danger:      '#DC2626',
+  danger:      '#DC2626',   // coral
   dangerBg:    '#FEF2F2',
   dangerBorder:'#FECACA',
   info:        '#0284C7',
   infoBg:      '#F0F9FF',
-  white:       '#0F172A',
-  off:         '#475569',
-  muted:       '#94A3B8',
+
+  white:       '#14213D',   // main text
+  off:         '#4B5A75',   // secondary text
+  muted:       '#7D8797',   // tertiary text
 };
 
 // ─── Scroll-reveal hook ────────────────────────────────────────────────────
@@ -141,11 +145,11 @@ export default function AboutPage() {
           <div className="ab-hero-bg">
             <div
               className="ab-hero-orb"
-              style={{ top: '-20%', left: '-10%', background: `radial-gradient(circle, rgba(13,148,136,.08), transparent)` }}
+              style={{ top: '-20%', left: '-10%', background: `radial-gradient(circle, rgba(15,35,71,.08), transparent)` }}
             />
             <div
               className="ab-hero-orb"
-              style={{ bottom: '-10%', right: '-5%', background: `radial-gradient(circle, rgba(249,115,22,.06), transparent)` }}
+              style={{ bottom: '-10%', right: '-5%', background: `radial-gradient(circle, rgba(234,88,12,.06), transparent)` }}
             />
           </div>
 
@@ -398,7 +402,7 @@ export default function AboutPage() {
                 {
                   icon: '♻️',
                   title: 'Sustainability',
-                  color: '#14B8A6',
+                  color: '#1B3566',
                   desc: 'Buying pre-owned extends the life of products, reduces waste, and keeps quality goods affordable.',
                 },
               ].map((value, i) => (
@@ -492,7 +496,7 @@ const aboutStyles = `
   .ab-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
   .ab-hero-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: ${C.brand}; background: ${C.brandBg}; border: 1px solid ${C.brandBorder}; border-radius: 40px; padding: 6px 16px; margin-bottom: 24px; }
   .ab-live-dot { width: 6px; height: 6px; border-radius: 50%; background: ${C.brand}; }
-  .ab-hero-title { font-size: clamp(32px,5vw,64px); font-weight: 900; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px; }
+  .ab-hero-title { font-size: clamp(32px,5vw,64px); font-weight: 900; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px; color: ${C.white}; }
   .ab-hero-highlight { display: block; background: linear-gradient(135deg, ${C.brand}, ${C.accent}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .ab-hero-subtitle { font-size: clamp(14px,2vw,17px); color: ${C.off}; line-height: 1.7; max-width: 620px; margin: 0 auto 40px; }
   .ab-hero-stats-row { display: flex; align-items: center; justify-content: center; gap: clamp(20px,4vw,40px); flex-wrap: wrap; }
@@ -504,23 +508,23 @@ const aboutStyles = `
   .ab-section { padding: clamp(48px,8vw,100px) clamp(20px,5vw,80px); }
   .ab-section-inner { max-width: 1100px; margin: 0 auto; }
   .ab-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: ${C.muted}; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
-  .ab-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 18px; }
+  .ab-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 18px; color: ${C.white}; }
   .ab-section-desc { font-size: 15px; color: ${C.off}; line-height: 1.7; margin-bottom: 12px; }
 
   .ab-mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,5vw,60px); align-items: center; }
   @media (max-width: 768px) { .ab-mission-grid { grid-template-columns: 1fr; } }
   .ab-mission-cards { display: flex; flex-direction: column; gap: 14px; }
-  .ab-mission-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 18px; padding: clamp(20px,3vw,28px); border-left: 3px solid var(--card-color, ${C.brand}); transition: all .3s; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-  .ab-mission-card:hover { transform: translateX(4px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .ab-mission-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 18px; padding: clamp(20px,3vw,28px); border-left: 3px solid var(--card-color, ${C.brand}); transition: all .3s; box-shadow: 0 2px 8px rgba(15,35,71,.04); }
+  .ab-mission-card:hover { transform: translateX(4px); box-shadow: 0 8px 24px rgba(15,35,71,.08); }
   .ab-mission-card-icon { font-size: 28px; margin-bottom: 10px; }
-  .ab-mission-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .ab-mission-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: ${C.white}; }
   .ab-mission-card p { font-size: 13px; color: ${C.off}; line-height: 1.6; }
 
   .ab-stats-section { background: ${C.surf}; border-top: 1px solid ${C.border}; border-bottom: 1px solid ${C.border}; padding: clamp(40px,6vw,70px) clamp(20px,5vw,80px); }
   .ab-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
   @media (max-width: 640px) { .ab-stats-grid { grid-template-columns: repeat(2, 1fr); } }
   .stat-card { text-align: center; padding: 24px 16px; background: ${C.elev}; border: 1px solid ${C.border}; border-radius: 18px; transition: all .3s; }
-  .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,35,71,.06); }
   .stat-icon { font-size: 32px; margin-bottom: 10px; }
   .stat-value { font-size: clamp(28px,3.5vw,42px); font-weight: 900; font-family: 'JetBrains Mono', monospace; letter-spacing: -1px; }
   .stat-label { font-size: 12px; font-weight: 600; color: ${C.muted}; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
@@ -529,9 +533,9 @@ const aboutStyles = `
   .ab-features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   @media (max-width: 480px) { .ab-features-grid { grid-template-columns: 1fr; } }
   .ab-feature-card { background: ${C.void}; border: 1px solid ${C.border}; border-radius: 18px; padding: clamp(22px,3vw,28px); transition: all .3s; border-top: 3px solid var(--feat-color, ${C.brand}); }
-  .ab-feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .ab-feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,35,71,.08); }
   .ab-feature-icon { width: 44px; height: 44px; border-radius: 12px; background: ${C.surf}; border: 1px solid ${C.border}; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .ab-feature-title { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+  .ab-feature-title { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; color: ${C.white}; }
   .ab-feature-desc { font-size: 13.5px; color: ${C.off}; line-height: 1.65; }
 
   .ab-story-header { text-align: center; margin-bottom: 48px; }
@@ -543,7 +547,7 @@ const aboutStyles = `
   .timeline-connector { width: 2px; flex: 1; background: ${C.border}; margin-top: 4px; min-height: 40px; }
   .timeline-content { padding-top: 6px; }
   .timeline-year { display: inline-block; font-size: 10px; font-weight: 700; color: ${C.brand}; background: ${C.brandBg}; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
-  .timeline-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .timeline-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: ${C.white}; }
   .timeline-desc { font-size: 14px; color: ${C.off}; line-height: 1.6; }
   @media (max-width: 480px) { .timeline-item { gap: 14px; } .timeline-dot { width: 36px; height: 36px; font-size: 14px; } }
 
@@ -551,17 +555,17 @@ const aboutStyles = `
   .ab-values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   @media (max-width: 480px) { .ab-values-grid { grid-template-columns: 1fr; } }
   .ab-value-card { background: ${C.void}; border: 1px solid ${C.border}; border-radius: 18px; padding: clamp(20px,3vw,28px); transition: all .3s; border-top: 3px solid var(--val-color, ${C.brand}); }
-  .ab-value-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .ab-value-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,35,71,.08); }
   .ab-value-icon { font-size: 28px; margin-bottom: 12px; }
-  .ab-value-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .ab-value-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: ${C.white}; }
   .ab-value-desc { font-size: 13.5px; color: ${C.off}; line-height: 1.65; }
 
   .ab-team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
   @media (max-width: 480px) { .ab-team-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-  .team-card { text-align: center; padding: 24px 16px; background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 18px; transition: all .3s; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-  .team-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .team-card { text-align: center; padding: 24px 16px; background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 18px; transition: all .3s; box-shadow: 0 2px 8px rgba(15,35,71,.04); }
+  .team-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(15,35,71,.08); }
   .team-avatar { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 30px; }
-  .team-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .team-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: ${C.white}; }
   .team-role { font-size: 12px; color: ${C.muted}; line-height: 1.4; }
 
   .ab-cta { background: linear-gradient(135deg, ${C.brand} 0%, ${C.brandL} 50%, ${C.accent} 100%); border-radius: 28px; padding: clamp(40px,6vw,70px) clamp(24px,5vw,60px); text-align: center; position: relative; overflow: hidden; }

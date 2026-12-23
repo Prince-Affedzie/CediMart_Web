@@ -26,33 +26,38 @@ import {
 } from 'lucide-react';
 import mobile_frame from '@/assets/mobile_frame.png';
 
-// ─── Teal + Coral Design Tokens (unchanged) ───────────────────────────────
+// ─── Navy + Orange Design Tokens ────────────────────────────────────────────
 const C = {
-  void:        '#F8FAFC',
-  surf:        '#FFFFFF',
-  elev:        '#F1F5F9',
-  border:      '#E2E8F0',
-  brand:       '#0D9488',
-  brandL:      '#14B8A6',
-  brandD:      '#0F766E',
-  brandBg:     '#F0FDFA',
-  brandBorder: '#99F6E4',
-  accent:      '#F97316',
+  void:        '#FFFFFF',   // page background
+  surf:        '#FFFFFF',   // cards
+  elev:        '#F3F5F8',   // elevated / hover surfaces
+  border:      '#E4E8EE',   // hairlines
+
+  brand:       '#0F2347',   // navy (primary)
+  brandL:      '#1B3566',   // navy-2
+  brandD:      '#0F2347',   // navy (deep)
+  brandBg:     'rgba(15, 35, 71, 0.06)', // navy-dim
+  brandBorder: '#E4E8EE',
+
+  accent:      '#EA580C',   // orange
+  accentD:     '#C2410C',   // orange-d
   accentBg:    '#FFF7ED',
   accentBorder:'#FED7AA',
+
   success:     '#059669',
   successBg:   '#ECFDF5',
-  danger:      '#DC2626',
+  danger:      '#DC2626',   // coral
   dangerBg:    '#FEF2F2',
   dangerBorder:'#FECACA',
   info:        '#0284C7',
   infoBg:      '#F0F9FF',
-  white:       '#0F172A',
-  off:         '#475569',
-  muted:       '#94A3B8',
+
+  white:       '#14213D',   // main text
+  off:         '#4B5A75',   // secondary text
+  muted:       '#7D8797',   // tertiary text
 };
 
-// ─── Scroll-reveal hook (unchanged) ───────────────────────────────────────
+// ─── Scroll-reveal hook ─────────────────────────────────────────────────────
 function useReveal(threshold = 0.1) {
   const ref = useRef(null);
   const [vis, setVis] = useState(false);
@@ -93,7 +98,7 @@ function StepCard({ number, title, description, Icon, delay = 0 }) {
 
 function ReviewCard({ name, city, rating, text, delay = 0 }) {
   const [ref, vis] = useReveal(0.15);
-  const avatarColor = ['#0D9488', '#F97316', '#059669', '#0284C7'][Math.floor(Math.random() * 4)];
+  const avatarColor = ['#0F2347', '#EA580C', '#059669', '#0284C7'][Math.floor(Math.random() * 4)];
   return (
     <div ref={ref} className={`dl-review-card reveal ${vis ? 'shown' : ''}`} style={{ transitionDelay: `${delay}ms` }}>
       <div className="dl-review-stars">
@@ -246,8 +251,8 @@ export default function DownloadPage() {
         {/* ══════════════════════ HERO ══════════════════════ */}
         <section ref={heroRef} className="dl-hero">
           <div className="dl-hero-bg">
-            <div className="dl-hero-orb" style={{ top: '-10%', right: '-5%', background: `radial-gradient(circle, rgba(13,148,136,.08), transparent)` }} />
-            <div className="dl-hero-orb" style={{ bottom: '-15%', left: '-5%', background: `radial-gradient(circle, rgba(249,115,22,.06), transparent)` }} />
+            <div className="dl-hero-orb" style={{ top: '-10%', right: '-5%', background: `radial-gradient(circle, rgba(15,35,71,.08), transparent)` }} />
+            <div className="dl-hero-orb" style={{ bottom: '-15%', left: '-5%', background: `radial-gradient(circle, rgba(234,88,12,.06), transparent)` }} />
             <div className="dl-hero-grid-pattern" />
           </div>
 
@@ -438,11 +443,11 @@ const downloadStyles = `
   @media (max-width: 900px) { .dl-hero { grid-template-columns: 1fr; text-align: center; } .dl-hero-phone { display: none !important; } }
   .dl-hero-bg { position: absolute; inset: 0; pointer-events: none; }
   .dl-hero-orb { position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(100px); }
-  .dl-hero-grid-pattern { position: absolute; inset: 0; opacity: .03; background-image: radial-gradient(circle, #0F172A 1px, transparent 1px); background-size: 32px 32px; }
+  .dl-hero-grid-pattern { position: absolute; inset: 0; opacity: .03; background-image: radial-gradient(circle, ${C.white} 1px, transparent 1px); background-size: 32px 32px; }
   .dl-hero-content { position: relative; z-index: 2; }
   .dl-hero-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: ${C.brand}; background: ${C.brandBg}; border: 1px solid ${C.brandBorder}; border-radius: 40px; padding: 6px 16px; margin-bottom: 24px; }
   .dl-hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: ${C.brand}; }
-  .dl-hero-title { font-size: clamp(36px,5.5vw,72px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-bottom: 18px; }
+  .dl-hero-title { font-size: clamp(36px,5.5vw,72px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-bottom: 18px; color: ${C.white}; }
   .dl-hero-highlight { display: block; background: linear-gradient(135deg, ${C.brand}, ${C.accent}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .dl-hero-subtitle { font-size: clamp(14px,2vw,17px); color: ${C.off}; line-height: 1.7; max-width: 480px; margin-bottom: 32px; }
   @media (max-width: 900px) { .dl-hero-subtitle { margin-left: auto; margin-right: auto; } }
@@ -453,8 +458,8 @@ const downloadStyles = `
   .dl-hero-btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 16px; text-decoration: none; transition: all .25s; font-family: 'Plus Jakarta Sans', sans-serif; }
   .dl-btn-ios { background: #fff; color: #000; box-shadow: 0 8px 28px rgba(0,0,0,.1); }
   .dl-btn-ios:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.15); }
-  .dl-btn-android { background: rgba(15,23,42,.06); color: ${C.white}; border: 1.5px solid ${C.border}; }
-  .dl-btn-android:hover { background: rgba(15,23,42,.1); transform: translateY(-3px); }
+  .dl-btn-android { background: rgba(15,35,71,.06); color: ${C.white}; border: 1.5px solid ${C.border}; }
+  .dl-btn-android:hover { background: rgba(15,35,71,.1); transform: translateY(-3px); }
   .dl-btn-icon { flex-shrink: 0; }
   .dl-btn-text { display: flex; flex-direction: column; text-align: left; }
   .dl-btn-label { font-size: 11px; opacity: .7; font-weight: 500; }
@@ -468,7 +473,7 @@ const downloadStyles = `
   .dl-trust-text { font-size: 11px; color: ${C.muted}; font-weight: 600; }
   .dl-trust-divider { width: 1px; height: 32px; background: ${C.border}; }
 
-  /* ─── Hero phone image (replaces the old fake device) ─────────────────── */
+  /* ─── Hero phone image ─────────────────────────────────────────────────── */
   .dl-hero-phone {
     position: relative;
     z-index: 2;
@@ -481,7 +486,7 @@ const downloadStyles = `
     width: 340px;
     height: 340px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(13,148,136,.18), transparent 70%);
+    background: radial-gradient(circle, rgba(15,35,71,.18), transparent 70%);
     filter: blur(40px);
     z-index: -1;
   }
@@ -490,7 +495,7 @@ const downloadStyles = `
     max-width: 320px;
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 30px 60px rgba(15,23,42,.18));
+    filter: drop-shadow(0 30px 60px rgba(15,35,71,.18));
     animation: heroPhoneFloat 6s ease-in-out infinite;
   }
   @keyframes heroPhoneFloat {
@@ -504,31 +509,31 @@ const downloadStyles = `
   .dl-section { padding: clamp(48px,8vw,100px) clamp(20px,5vw,80px); }
   .dl-section-inner { max-width: 1100px; margin: 0 auto; }
   .dl-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: ${C.muted}; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
-  .dl-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -.5px; margin-bottom: 14px; }
+  .dl-section-title { font-size: clamp(24px,3.5vw,42px); font-weight: 800; line-height: 1.12; letter-spacing: -.5px; margin-bottom: 14px; color: ${C.white}; }
   .dl-section-sub { font-size: 15px; color: ${C.off}; max-width: 540px; margin: 0 auto; }
 
   .dl-features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   @media (max-width: 480px) { .dl-features-grid { grid-template-columns: 1fr; } }
-  .dl-feature-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 20px; padding: clamp(20px,3vw,28px); transition: all .3s; border-top: 3px solid var(--fc, ${C.brand}); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-  .dl-feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .dl-feature-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 20px; padding: clamp(20px,3vw,28px); transition: all .3s; border-top: 3px solid var(--fc, ${C.brand}); box-shadow: 0 2px 8px rgba(15,35,71,.04); }
+  .dl-feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,35,71,.08); }
   .dl-feature-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-  .dl-feature-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .dl-feature-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: ${C.white}; }
   .dl-feature-desc { font-size: 13.5px; color: ${C.off}; line-height: 1.65; }
 
   .dl-steps-section { background: ${C.surf}; border-top: 1px solid ${C.border}; border-bottom: 1px solid ${C.border}; }
   .dl-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
   @media (max-width: 640px) { .dl-steps-grid { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; } }
   .dl-step-card { text-align: center; padding: 28px 20px; background: ${C.void}; border: 1px solid ${C.border}; border-radius: 20px; position: relative; z-index: 1; transition: all .3s; }
-  .dl-step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .dl-step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,35,71,.08); }
   .dl-step-number { font-size: 12px; font-weight: 800; color: ${C.brand}; font-family: 'JetBrains Mono', monospace; margin-bottom: 12px; }
   .dl-step-icon { margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
-  .dl-step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .dl-step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: ${C.white}; }
   .dl-step-desc { font-size: 13px; color: ${C.off}; line-height: 1.6; }
 
   .dl-reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   @media (max-width: 480px) { .dl-reviews-grid { grid-template-columns: 1fr; } }
-  .dl-review-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 20px; padding: clamp(20px,3vw,24px); transition: all .3s; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-  .dl-review-card:hover { border-color: ${C.accent}; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .dl-review-card { background: ${C.surf}; border: 1px solid ${C.border}; border-radius: 20px; padding: clamp(20px,3vw,24px); transition: all .3s; box-shadow: 0 2px 8px rgba(15,35,71,.04); }
+  .dl-review-card:hover { border-color: ${C.accent}; box-shadow: 0 8px 24px rgba(15,35,71,.08); }
   .dl-review-stars { display: flex; gap: 2px; margin-bottom: 12px; }
   .dl-review-text { font-size: 14px; color: ${C.off}; line-height: 1.65; margin-bottom: 16px; font-style: italic; }
   .dl-review-author { display: flex; align-items: center; gap: 10px; }

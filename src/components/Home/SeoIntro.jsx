@@ -28,16 +28,7 @@ export default function SeoIntro() {
         in one marketplace.
       </p>
 
-      <div className="seo-intro-links">
-        {CATEGORIES.map((c) => (
-          <Link
-            key={c.key}
-            href={`/categories/${encodeURIComponent(c.key)}`}
-          >
-            {c.label}
-          </Link>
-        ))}
-      </div>
+      
     </section>
   );
 }

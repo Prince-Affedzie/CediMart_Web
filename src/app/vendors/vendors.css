@@ -1,46 +1,41 @@
 /* src/app/vendors/vendors.css */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
-
 .vd-page {
-  /* Brand tokens */
-  --brand: #0D9488;
-  --brand-l: #14B8A6;
-  --brand-d: #0F766E;
-  --brand-dim: rgba(13, 148, 136, 0.08);
-  --accent: #F97316;
-  --accent-dim: rgba(249, 115, 22, 0.08);
+  /* Brand tokens: navy / orange / white */
+  --brand: #0F2347;
+  --brand-l: #1B3566;
+  --brand-d: #0F2347;
+  --brand-dim: rgba(15, 35, 71, 0.06);
+  --accent: #EA580C;
+  --accent-dim: rgba(234, 88, 12, 0.08);
   --coral: #DC2626;
   --coral-dim: rgba(220, 38, 38, 0.08);
-  --text: #0F172A;
-  --off: #475569;
-  --muted: #94A3B8;
+  --text: #14213D;
+  --off: #4B5A75;
+  --muted: #7D8797;
 
-  /* Page-local aliases, built on the brand tokens above rather than
-     one-off hex values, so the page tracks the brand system directly. */
-  --vd-void: #071410;
-  --vd-void-soft: #0E211B;
-  --vd-jade: var(--brand-l);
-  --vd-jade-dim: var(--brand-dim);
-  --vd-jade-line: rgba(13, 148, 136, 0.32);
-  /* The hero sits on a near-black background, so its glow/grid/chip lines
-     use a brighter alpha of the same brand hue instead of --brand-dim,
-     which was tuned for white surfaces. */
-  --vd-hero-glow: rgba(20, 184, 166, 0.30);
-  --vd-hero-line: rgba(20, 184, 166, 0.35);
-  --vd-paper: #F6F8F7;
+  /* Page-local aliases, built on the brand tokens above */
+  --vd-void: #0F2347;
+  --vd-void-soft: #1B3566;
+  --vd-void-deep: #0A1833;
+  --vd-navy: var(--brand);
+  --vd-navy-dim: var(--brand-dim);
+  --vd-navy-line: rgba(15, 35, 71, 0.28);
+  /* The hero sits on navy, so its glow, grid and chip lines use white and
+     orange alphas tuned for a dark surface. */
+  --vd-hero-glow: rgba(249, 115, 22, 0.22);
+  --vd-hero-line: rgba(255, 255, 255, 0.16);
+  --vd-paper: #F3F5F8;       /* soft grey fills on white */
   --vd-surface: #FFFFFF;
   --vd-ink: var(--text);
   --vd-ink-soft: var(--off);
   --vd-muted: var(--muted);
-  --vd-line: #E4E9E6;
-  --vd-font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-  --vd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --vd-line: #E4E8EE;
 
-  background: var(--vd-paper);
+  background: var(--vd-surface);
   color: var(--vd-ink);
   min-height: 100vh;
-  font-family: var(--vd-font-display);
+  font-family: inherit; /* Inter from the root layout */
   overflow: hidden;
 }
 
@@ -48,11 +43,18 @@
   box-sizing: border-box;
 }
 
+.vd-page button:focus-visible,
+.vd-page a:focus-visible,
+.vd-page input:focus-visible {
+  outline: 2px solid var(--vd-navy);
+  outline-offset: 2px;
+}
+
 /* ─────────────────────────── Hero ─────────────────────────── */
 
 .vd-hero {
   position: relative;
-  background: radial-gradient(120% 140% at 12% 0%, var(--vd-void-soft) 0%, var(--vd-void) 55%, #050C09 100%);
+  background: radial-gradient(120% 140% at 12% 0%, var(--vd-void-soft) 0%, var(--vd-void) 55%, var(--vd-void-deep) 100%);
   overflow: hidden;
   padding: 56px 20px 64px;
 }
@@ -61,8 +63,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(20, 184, 166, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 184, 166, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(80% 90% at 20% 20%, black 0%, transparent 75%);
   pointer-events: none;
@@ -82,40 +84,39 @@
   max-width: 620px;
 }
 
+/* The hero's one orange accent */
 .vd-hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px 6px 10px;
   border-radius: 100px;
-  background: var(--vd-jade-dim);
-  border: 1px solid var(--vd-jade-line);
-  color: var(--vd-jade);
-  font-family: var(--vd-font-mono);
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: #FDBA74;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
 .vd-hero-title {
   margin: 20px 0 0;
-  font-family: var(--vd-font-display);
-  font-weight: 600;
+  font-weight: 800;
   font-size: clamp(32px, 5vw, 50px);
   line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: #F3FBF8;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
 }
 
 .vd-hero-sub {
   margin: 18px 0 0;
   font-size: 16px;
   line-height: 1.55;
-  color: rgba(243, 251, 248, 0.66);
+  color: rgba(255, 255, 255, 0.72);
   max-width: 46ch;
 }
 
-/* Decorative mosaic — small campus-flavored icon chips orbiting a soft glow.
+/* Decorative mosaic: small icon chips orbiting a soft glow.
    Desktop only; keeps the hero honest on mobile instead of squeezing it in. */
 .vd-hero-visual {
   display: none;
@@ -126,7 +127,7 @@
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--vd-hero-glow) 0%, rgba(20, 184, 166, 0) 70%);
+  background: radial-gradient(circle, var(--vd-hero-glow) 0%, rgba(249, 115, 22, 0) 70%);
   filter: blur(4px);
 }
 
@@ -138,9 +139,9 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--vd-hero-line);
-  color: var(--vd-jade);
+  color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(6px);
 }
 
@@ -211,10 +212,10 @@
 }
 
 .vd-stat-value {
-  font-family: var(--vd-font-mono);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 18px;
-  color: var(--vd-ink);
+  color: var(--vd-navy);
+  font-variant-numeric: tabular-nums;
 }
 
 .vd-stat-label {
@@ -267,8 +268,9 @@
 .vd-section-title {
   margin: 0;
   font-size: 20px;
-  font-weight: 600;
-  color: var(--vd-ink);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--vd-navy);
 }
 
 .vd-section-sub {
@@ -287,14 +289,17 @@
   border: 1px solid var(--vd-line);
   background: var(--vd-surface);
   color: var(--vd-ink);
+  font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .vd-biz-dropdown:hover {
-  border-color: var(--vd-jade-line);
-  color: var(--brand-d);
+  border-color: var(--vd-navy-line);
+  background: var(--vd-paper);
+  color: var(--vd-navy);
 }
 
 /* Search */
@@ -306,13 +311,15 @@
   padding: 12px 16px;
   border-radius: 14px;
   border: 1px solid var(--vd-line);
-  background: var(--vd-surface);
+  background: var(--vd-paper);
   color: var(--vd-muted);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .vd-search-bar:focus-within {
-  border-color: var(--vd-jade);
-  box-shadow: 0 0 0 3px var(--vd-jade-dim);
+  border-color: var(--vd-navy);
+  background: var(--vd-surface);
+  box-shadow: 0 0 0 3px var(--vd-navy-dim);
 }
 
 .vd-search-input {
@@ -322,7 +329,7 @@
   background: transparent;
   font-size: 14px;
   color: var(--vd-ink);
-  font-family: var(--vd-font-display);
+  font-family: inherit;
 }
 
 .vd-search-input::placeholder {
@@ -341,6 +348,11 @@
   border-radius: 50%;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+.vd-search-clear:hover {
+  background: var(--vd-navy);
+  color: #fff;
 }
 
 /* ─────────────────────────── Category strip ─────────────────────────── */
@@ -375,6 +387,7 @@
   border: 1px solid var(--vd-line);
   background: var(--vd-surface);
   cursor: pointer;
+  font-family: inherit;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -386,7 +399,8 @@
   height: 38px;
   border-radius: 11px;
   background: var(--vd-paper);
-  color: var(--vd-ink-soft);
+  color: var(--vd-navy);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .vd-cat-tile-label {
@@ -398,25 +412,27 @@
 }
 
 .vd-cat-tile:hover {
-  border-color: var(--vd-jade-line);
+  border-color: var(--vd-navy-line);
 }
 
+/* Selected: solid navy icon block */
 .vd-cat-tile.active {
-  border-color: var(--vd-jade);
-  background: var(--vd-jade-dim);
+  border-color: var(--vd-navy);
+  background: var(--vd-surface);
+  box-shadow: 0 0 0 1px var(--vd-navy);
 }
 
 .vd-cat-tile.active .vd-cat-tile-icon {
-  background: var(--vd-void);
-  color: var(--vd-jade);
+  background: var(--vd-navy);
+  color: #fff;
 }
 
 .vd-cat-tile.active .vd-cat-tile-label {
-  color: var(--brand-d);
-  font-weight: 600;
+  color: var(--vd-navy);
+  font-weight: 700;
 }
 
-/* Desktop: stays a single scrollable row — just roomier tiles and a visible
+/* Desktop: stays a single scrollable row, just roomier tiles and a visible
    scrollbar, since a mouse pointer (unlike a thumb) has no snap affordance. */
 @media (min-width: 900px) {
   .vd-cat-strip {
@@ -439,7 +455,7 @@
   }
 
   .vd-cat-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--vd-jade-line);
+    background: var(--vd-navy-line);
   }
 
   .vd-cat-tile {
@@ -476,15 +492,23 @@
   border: 1px solid var(--vd-line);
   background: var(--vd-surface);
   color: var(--vd-ink-soft);
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.vd-filter-pill:hover,
+.vd-sort-pill:hover {
+  border-color: var(--vd-navy-line);
+  color: var(--vd-navy);
 }
 
 .vd-filter-pill.active {
-  border-color: var(--vd-jade);
-  background: var(--vd-jade-dim);
-  color: var(--brand-d);
+  border-color: var(--vd-navy);
+  background: var(--vd-navy);
+  color: #fff;
 }
 
 .vd-clear-filters {
@@ -494,6 +518,7 @@
   border: none;
   background: transparent;
   color: var(--vd-muted);
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
@@ -514,14 +539,14 @@
 
 .vd-result-label {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--vd-ink);
+  font-weight: 700;
+  color: var(--vd-navy);
 }
 
 .vd-result-count {
-  font-family: var(--vd-font-mono);
   font-size: 12px;
   color: var(--vd-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ─────────────────────────── Vendor grid ─────────────────────────── */
@@ -552,12 +577,13 @@
   padding: 14px;
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .vd-card:hover {
-  border-color: var(--vd-jade-line);
-  box-shadow: 0 6px 20px rgba(14, 33, 27, 0.06);
+  border-color: var(--vd-navy-line);
+  box-shadow: 0 10px 24px rgba(15, 35, 71, 0.1);
+  transform: translateY(-2px);
 }
 
 .vd-card-top {
@@ -578,7 +604,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 16px;
 }
 
@@ -596,15 +622,16 @@
 .vd-card-name {
   margin: 0;
   font-size: 14.5px;
-  font-weight: 600;
-  color: var(--vd-ink);
+  font-weight: 700;
+  color: var(--vd-navy);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Verified tick stays green, the universal trust signal */
 .vd-card-verified-icon {
-  color: var(--vd-jade);
+  color: #16A34A;
   display: flex;
   flex-shrink: 0;
 }
@@ -637,13 +664,14 @@
   min-width: 0;
 }
 
+/* Rating is one of the few orange moments on the card */
 .vd-card-meta-rating {
   color: var(--accent);
 }
 
 .vd-card-meta-rating strong {
   color: var(--vd-ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .vd-card-meta-count {
@@ -670,15 +698,20 @@
   align-items: center;
   gap: 3px;
   font-size: 10px;
-  font-weight: 600;
-  color: var(--brand-d);
-  background: var(--vd-jade-dim);
+  font-weight: 700;
+  color: var(--vd-navy);
+  background: var(--vd-paper);
+  border: 1px solid var(--vd-line);
   border-radius: 100px;
   padding: 3px 7px;
 }
 
 .vd-card-chevron {
   color: var(--vd-muted);
+}
+
+.vd-card:hover .vd-card-chevron {
+  color: var(--vd-navy);
 }
 
 .vd-card-service-cue {
@@ -725,8 +758,8 @@
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 600;
-  color: var(--vd-ink-soft);
+  font-weight: 700;
+  color: var(--vd-navy);
   background: var(--vd-line);
 }
 
@@ -745,7 +778,7 @@
 .vd-sk-avatar,
 .vd-sk-line,
 .vd-sk-thumb {
-  background: linear-gradient(90deg, var(--vd-line) 0%, #EEF2F0 40%, var(--vd-line) 80%);
+  background: linear-gradient(90deg, var(--vd-paper) 0%, #FAFBFC 40%, var(--vd-paper) 80%);
   background-size: 240px 100%;
   animation: vd-shimmer 1.4s ease-in-out infinite;
   border-radius: 8px;
@@ -790,14 +823,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--vd-muted);
+  color: var(--vd-navy);
   margin-bottom: 16px;
 }
 
 .vd-empty h3 {
   margin: 0 0 6px;
   font-size: 17px;
-  color: var(--vd-ink);
+  font-weight: 800;
+  color: var(--vd-navy);
 }
 
 .vd-empty p {
@@ -809,13 +843,19 @@
 .vd-empty-reset {
   margin-top: 18px;
   padding: 10px 20px;
-  border-radius: 10px;
+  border-radius: 999px;
   border: none;
-  background: var(--vd-void);
-  color: var(--vd-jade);
-  font-weight: 600;
+  background: var(--vd-navy);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
   font-size: 13px;
   cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.vd-empty-reset:hover {
+  background: var(--brand-l);
 }
 
 /* ─────────────────────────── Load more ─────────────────────────── */
@@ -829,17 +869,19 @@
 .vd-load-more {
   padding: 12px 28px;
   border-radius: 100px;
-  border: 1px solid var(--vd-line);
+  border: 1.5px solid var(--vd-navy);
   background: var(--vd-surface);
-  color: var(--vd-ink);
-  font-weight: 600;
+  color: var(--vd-navy);
+  font-family: inherit;
+  font-weight: 700;
   font-size: 13.5px;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .vd-load-more:hover:not(:disabled) {
-  border-color: var(--vd-jade);
-  color: var(--brand-d);
+  background: var(--vd-navy);
+  color: #fff;
 }
 
 .vd-load-more:disabled {
@@ -852,7 +894,7 @@
 .vd-sheet-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7, 20, 16, 0.45);
+  background: rgba(15, 35, 71, 0.5);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -891,8 +933,8 @@
 .vd-sheet-title {
   margin: 0 4px 12px;
   font-size: 15px;
-  font-weight: 600;
-  color: var(--vd-ink);
+  font-weight: 800;
+  color: var(--vd-navy);
 }
 
 .vd-sheet-scroll {
@@ -909,6 +951,7 @@
   border: none;
   background: transparent;
   color: var(--vd-ink-soft);
+  font-family: inherit;
   font-size: 14px;
   text-align: left;
   border-radius: 10px;
@@ -920,11 +963,18 @@
 }
 
 .vd-sheet-option.active {
-  color: var(--brand-d);
-  font-weight: 600;
+  color: var(--vd-navy);
+  font-weight: 700;
 }
 
 .vd-sheet-check {
   margin-left: auto;
-  color: var(--vd-jade);
+  color: var(--vd-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-card, .vd-cat-tile, .vd-cat-tile-icon, .vd-filter-pill,
+  .vd-load-more, .vd-empty-reset, .vd-biz-dropdown { transition: none; }
+  .vd-card:hover { transform: none; }
+  .vd-sk-avatar, .vd-sk-line, .vd-sk-thumb { animation: none; }
 }

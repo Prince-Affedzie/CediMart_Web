@@ -12,8 +12,6 @@ import {
   Headset,
 } from 'lucide-react';
 
-// npm install lucide-react
-
 const STEPS = [
   {
     icon: Wallet,
@@ -43,25 +41,27 @@ export default function EscrowBanner() {
     <section className="eb" aria-labelledby="eb-title">
       <style>{`
         .eb {
-          --eb-ink: #042F2E;
-          --eb-deep: #0F766E;
-          --eb-brand: #0D9488;
-          --eb-mint: #99F6E4;
+          --eb-navy: #0F2347;
+          --eb-navy-2: #1B3566;
+          --eb-brand: #EA580C;
+          --eb-bright: #F97316;
+          --eb-peach: #FDBA74;
           position: relative;
           overflow: hidden;
           margin: 40px 0;
           padding: clamp(28px, 4.5vw, 52px);
           border-radius: 24px;
           color: #fff;
+          font-family: inherit; /* Inter from the root layout */
           display: grid;
           grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
           align-items: center;
           gap: clamp(28px, 5vw, 56px);
           background:
-            radial-gradient(900px 420px at 100% 0%, rgba(153,246,228,.22), transparent 60%),
-            radial-gradient(600px 360px at 0% 110%, rgba(4,47,46,.55), transparent 65%),
-            linear-gradient(135deg, var(--eb-brand) 0%, var(--eb-deep) 55%, #115E59 100%);
-          box-shadow: 0 24px 48px -24px rgba(4,47,46,.55);
+            radial-gradient(760px 380px at 100% 0%, rgba(249,115,22,.30), transparent 62%),
+            radial-gradient(560px 340px at 0% 110%, rgba(8,20,45,.6), transparent 65%),
+            linear-gradient(135deg, var(--eb-navy) 0%, var(--eb-navy-2) 100%);
+          box-shadow: 0 24px 48px -24px rgba(15,35,71,.6);
         }
 
         /* Soft concentric rings behind the card */
@@ -70,7 +70,7 @@ export default function EscrowBanner() {
           content: '';
           position: absolute;
           border-radius: 50%;
-          border: 1px solid rgba(255,255,255,.12);
+          border: 1px solid rgba(249,115,22,.2);
           pointer-events: none;
         }
         .eb::before { width: 520px; height: 520px; right: -140px; top: -180px; }
@@ -87,9 +87,9 @@ export default function EscrowBanner() {
           border-radius: 999px;
           font-size: 13px;
           font-weight: 600;
-          background: rgba(255,255,255,.14);
-          border: 1px solid rgba(255,255,255,.28);
-          backdrop-filter: blur(6px);
+          color: var(--eb-peach);
+          background: rgba(249,115,22,.14);
+          border: 1px solid rgba(249,115,22,.4);
         }
         .eb-tag-icon {
           display: grid;
@@ -97,8 +97,8 @@ export default function EscrowBanner() {
           width: 22px;
           height: 22px;
           border-radius: 50%;
-          background: #fff;
-          color: var(--eb-deep);
+          background: var(--eb-brand);
+          color: #fff;
         }
 
         .eb-title {
@@ -114,7 +114,7 @@ export default function EscrowBanner() {
           max-width: 46ch;
           font-size: 15.5px;
           line-height: 1.65;
-          color: rgba(255,255,255,.86);
+          color: rgba(255,255,255,.82);
         }
 
         .eb-trust {
@@ -133,36 +133,40 @@ export default function EscrowBanner() {
           font-weight: 500;
           color: rgba(255,255,255,.92);
         }
-        .eb-trust svg { color: var(--eb-mint); flex-shrink: 0; }
+        .eb-trust svg { color: var(--eb-peach); flex-shrink: 0; }
 
         .eb-btn {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          padding: 13px 22px;
-          border-radius: 12px;
-          background: #fff;
-          color: var(--eb-deep);
+          padding: 13px 24px;
+          border-radius: 999px;
+          background: var(--eb-brand);
+          color: #fff;
           font-size: 15px;
           font-weight: 700;
           text-decoration: none;
-          box-shadow: 0 8px 20px -8px rgba(4,47,46,.6);
-          transition: transform .18s ease, box-shadow .18s ease;
+          box-shadow: 0 10px 22px -8px rgba(234,88,12,.7);
+          transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
         }
         .eb-btn svg { transition: transform .18s ease; }
-        .eb-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(4,47,46,.65); }
+        .eb-btn:hover {
+          background: var(--eb-bright);
+          transform: translateY(-1px);
+          box-shadow: 0 14px 26px -8px rgba(234,88,12,.8);
+        }
         .eb-btn:hover svg { transform: translateX(3px); }
-        .eb-btn:focus-visible { outline: 3px solid var(--eb-mint); outline-offset: 3px; }
+        .eb-btn:focus-visible { outline: 3px solid var(--eb-peach); outline-offset: 3px; }
 
-        /* The flow card — the one memorable element */
+        /* The flow card */
         .eb-flow {
           position: relative;
           z-index: 1;
           padding: 22px;
           border-radius: 20px;
-          background: rgba(255,255,255,.96);
-          color: var(--eb-ink);
-          box-shadow: 0 24px 48px -20px rgba(4,47,46,.6);
+          background: #FFFDF9;
+          color: var(--eb-navy);
+          box-shadow: 0 24px 48px -20px rgba(8,20,45,.7);
         }
         .eb-flow-head {
           display: flex;
@@ -171,7 +175,7 @@ export default function EscrowBanner() {
           gap: 12px;
           margin-bottom: 18px;
           padding-bottom: 14px;
-          border-bottom: 1px solid #E2EFEE;
+          border-bottom: 1px solid #EADFCC;
           font-size: 14px;
           font-weight: 700;
         }
@@ -183,8 +187,8 @@ export default function EscrowBanner() {
           border-radius: 999px;
           font-size: 12px;
           font-weight: 600;
-          color: #0F766E;
-          background: #CCFBF1;
+          color: #C2410C;
+          background: #FFF1E3;
         }
 
         .eb-steps { list-style: none; margin: 0; padding: 0; }
@@ -204,7 +208,7 @@ export default function EscrowBanner() {
           bottom: 2px;
           width: 2px;
           background: repeating-linear-gradient(
-            to bottom, #99D5CE 0 4px, transparent 4px 8px
+            to bottom, #F6BE8E 0 4px, transparent 4px 8px
           );
         }
         .eb-step-icon {
@@ -214,17 +218,17 @@ export default function EscrowBanner() {
           width: 40px;
           height: 40px;
           border-radius: 12px;
-          background: #F0FDFA;
-          border: 1px solid #BFEDE6;
-          color: var(--eb-deep);
+          background: #FFF1E3;
+          border: 1px solid #FBD5B0;
+          color: #C2410C;
         }
         .eb-step:last-child .eb-step-icon {
           background: var(--eb-brand);
           border-color: var(--eb-brand);
           color: #fff;
         }
-        .eb-step-title { margin: 1px 0 2px; font-size: 14.5px; font-weight: 700; }
-        .eb-step-text { margin: 0; font-size: 13.5px; line-height: 1.5; color: #4B6563; }
+        .eb-step-title { margin: 1px 0 2px; font-size: 14.5px; font-weight: 700; color: var(--eb-navy); }
+        .eb-step-text { margin: 0; font-size: 13.5px; line-height: 1.5; color: #5B6A85; }
 
         @media (max-width: 860px) {
           .eb { grid-template-columns: 1fr; }

@@ -16,15 +16,14 @@ import OpenAppButton, { StickyOpenApp } from '@/components/VendorAuth/AppLoginCt
 import './home.css';
 
 export default function HomePage() {
-const APP_STORE_URL = 'https://apps.apple.com/us/app/cedimart/id6762318566';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.freshyfood.factory';
 
   return (
     <div className="home-page">
       <main className="home-main">
         
-        <div className="only-mobile"><BrowseByCategory /></div>
-        <HomeTop />                 {/* sidebar + hero + promos */}
+        
+        <HomeTop />  
+        <div className="only-mobile"><BrowseByCategory /></div>               {/* sidebar + hero + promos */}
         
         <TrustStrip />
 

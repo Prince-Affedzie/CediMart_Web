@@ -3,16 +3,17 @@
    Retheme by overriding the variables below (or set them on :root). */
 
 .pg-section {
-  /* CediMart brand tokens */
-  --pg-brand: #0d9488;
-  --pg-brand-light: #14b8a6;
-  --pg-brand-dark: #0f766e;
-  --pg-accent: #f97316;
+  /* CediMart brand tokens: cream / navy / orange */
+  --pg-navy: #0f2347;
+  --pg-navy-2: #1b3566;
+  --pg-brand: #ea580c;
+  --pg-brand-light: #f97316;
+  --pg-brand-dark: #c2410c;
   --pg-surface: #ffffff;
-  --pg-bg: #f8fafc;
-  --pg-border: #e2e8f0;
-  --pg-text: #0f172a;
-  --pg-muted: #475569;
+  --pg-bg: #fff;
+  --pg-border: #eadfcc;
+  --pg-text: #14213d;
+  --pg-muted: #4b5a75;
 
   max-width: 1280px;
   margin: 0 auto 28px;
@@ -20,7 +21,8 @@
   border: 1px solid var(--pg-border);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  font-family: inherit; /* Inter from the root layout */
+  box-shadow: 0 1px 2px rgba(15, 35, 71, 0.04), 0 8px 24px -12px rgba(15, 35, 71, 0.14);
 }
 
 /* ---------- Header band (scrolls with the page) ---------- */
@@ -33,18 +35,17 @@
   gap: 16px;
   padding: 16px 20px;
   color: #fff;
-  background:
-    linear-gradient(110deg, var(--pg-brand-dark) 0%, var(--pg-brand) 55%, var(--pg-brand-light) 100%);
+  background: linear-gradient(110deg, var(--pg-navy) 0%, var(--pg-navy-2) 100%);
   overflow: hidden;
 }
 
-/* Gold edge + soft diagonal shape for energy without clutter */
+/* Orange edge + soft diagonal shape for energy without clutter */
 .pg-head::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
   width: 6px;
-  background: var(--pg-accent);
+  background: var(--pg-brand-light);
 }
 
 .pg-head::after {
@@ -54,7 +55,7 @@
   right: 140px;
   width: 140px;
   height: 220%;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(249, 115, 22, 0.1);
   transform: rotate(18deg);
   pointer-events: none;
 }
@@ -79,7 +80,7 @@
   margin: 4px 0 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.74);
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -95,8 +96,8 @@
   gap: 8px;
   padding: 8px 8px 8px 16px;
   border-radius: 999px;
-  background: #fff;
-  color: var(--pg-brand-dark);
+  background: var(--pg-brand);
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
@@ -110,8 +111,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--pg-brand);
-  color: #fff;
+  background: #fff;
+  color: var(--pg-brand);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -121,18 +122,16 @@
 }
 
 .pg-link:hover {
-  background: var(--pg-accent);
+  background: var(--pg-brand-light);
   color: #fff;
 }
 
 .pg-link:hover .pg-link-icon {
-  background: #fff;
-  color: var(--pg-accent);
   transform: translateX(2px);
 }
 
 .pg-link:focus-visible {
-  outline: 3px solid var(--pg-accent);
+  outline: 3px solid #fff;
   outline-offset: 2px;
 }
 

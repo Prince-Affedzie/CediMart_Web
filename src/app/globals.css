@@ -3,6 +3,39 @@
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+
+:root {
+  --cream: #FDF6EC;      /* page base */
+  --elev: #F5EBDC;       /* warm fill: inputs, placeholders */
+  --surf: #FFFFFF;       /* cards */
+  --border: #EADFCC;
+
+  --navy: #0F2347;       /* navigation, trust, anchors */
+  --navy-2: #1B3566;
+
+  --text: #14213D;
+  --off: #4B5A75;
+  --muted: #7D8797;
+
+  --brand: #EA580C;      /* primary orange: buttons, links, prices */
+  --brand-d: #C2410C;    /* hover / pressed */
+  --brand-l: #0F2347;    /* bright orange: borders, highlights */
+  --brand-bg: #F5EBDC;   /* soft orange tint */
+  --brand-border: #EADFCC;
+  --link: #0F2347;           /* new: link text is navy */
+  --link-hover: #1B3566;
+
+  --accent: #EA580C;
+  --coral: #EA580C;      /* sale tags, cart badge */
+  --emerald: #16A34A;    /* verified ticks only */
+}
+
+body {
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -180,7 +213,7 @@
   align-items: center;
   gap: 8px;
 
-  background: linear-gradient(135deg, #0D9488, #14B8A6);
+  background: linear-gradient(135deg, #1B3566 0%, #264780 100%);
   color: #fff;
   font-family: var(--font-sans);
   font-weight: 800;
