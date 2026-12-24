@@ -1,10 +1,10 @@
 // src/app/account/AccountClient.jsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import {
   User,
   School,
@@ -23,14 +23,45 @@ import {
   AlertCircle,
   X,
   Check,
+  Store,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import './account.css';
 
+// tone: 'default' (navy on grey) | 'accent' (orange) | 'danger' (red)
+function MenuItem({ icon: Icon, label, hint, href, onClick, tone = 'default' }) {
+  const content = (
+    <>
+      <span className="ac-menu-left">
+        <span className={`ac-menu-icon is-${tone}`}>
+          <Icon size={18} strokeWidth={2.2} />
+        </span>
+        <span className="ac-menu-text">
+          <span className={`ac-menu-label${tone === 'danger' ? ' is-danger' : ''}`}>{label}</span>
+          {hint && <span className="ac-menu-hint">{hint}</span>}
+        </span>
+      </span>
+      <ChevronRight size={16} strokeWidth={2.4} className="ac-menu-chevron" />
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className="ac-menu-item">
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" className="ac-menu-item" onClick={onClick}>
+      {content}
+    </button>
+  );
+}
+
 export default function AccountClient() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { user, logoutUser, updateUser, deleteAccount, isAuthenticated, loading: authLoading } = useAuth();
   const { cartItems = [] } = useCart();
 
@@ -131,11 +162,11 @@ export default function AccountClient() {
           </div>
           <h1 className="ac-guest-title">Welcome!</h1>
           <p className="ac-guest-text">
-            Login to connect with your campus community, share moments, and
-            discover great deals.
+            Log in to track your orders, save your favourites and get the best
+            deals from trusted sellers.
           </p>
           <Link href="/login?redirect=/account" className="ac-btn ac-btn-primary">
-           <LogOut size={16} strokeWidth={2.4} style={{ transform: 'scaleX(-1)' }} />
+            <LogOut size={16} strokeWidth={2.4} style={{ transform: 'scaleX(-1)' }} />
             Login
           </Link>
           <Link href="/signup?redirect=/account" className="ac-btn ac-btn-outline">
@@ -156,50 +187,11 @@ export default function AccountClient() {
     );
   }
 
-  // ── Menu item helper ───────────────────────────────────────────────────
-  const MenuItem = ({ icon: Icon, label, href, onClick, color = 'brand', destructive = false }) => {
-    const colorVar = `var(--ac-${color})`;
-    const bgVar = `var(--ac-${color}-bg)`;
-
-    const content = (
-      <>
-        <span className="ac-menu-left">
-          <span
-            className="ac-menu-icon"
-            style={{ background: bgVar, color: colorVar }}
-          >
-            <Icon size={18} strokeWidth={2.2} />
-          </span>
-          <span
-            className="ac-menu-label"
-            style={destructive ? { color: 'var(--ac-danger)' } : undefined}
-          >
-            {label}
-          </span>
-        </span>
-        <ChevronRight size={16} strokeWidth={2.4} className="ac-menu-chevron" />
-      </>
-    );
-
-    if (href) {
-      return (
-        <Link href={href} className="ac-menu-item">
-          {content}
-        </Link>
-      );
-    }
-    return (
-      <button type="button" className="ac-menu-item" onClick={onClick}>
-        {content}
-      </button>
-    );
-  };
-
   return (
     <div className="ac-page">
       {/* Success toast */}
       {successToast && (
-        <div className="ac-toast">
+        <div className="ac-toast" role="status">
           <Check size={14} strokeWidth={3} />
           {successToast}
         </div>
@@ -221,10 +213,18 @@ export default function AccountClient() {
       )}
 
       <div className="ac-shell">
-        {/* ── Hero header ── */}
-        <section className="ac-hero">
+        {/* ── Profile card ── */}
+        <section className="ac-hero" aria-label="Your profile">
           <div className="ac-hero-top">
             <span className="ac-hero-label">My Profile</span>
+            <button
+              type="button"
+              className="ac-hero-edit"
+              onClick={() => handleEditField('firstName')}
+            >
+              <Pencil size={13} strokeWidth={2.4} />
+              Edit
+            </button>
           </div>
 
           <div className="ac-hero-identity">
@@ -233,8 +233,8 @@ export default function AccountClient() {
                 <Image
                   src={user.profileImage}
                   alt={getFullName()}
-                  width={64}
-                  height={64}
+                  width={76}
+                  height={76}
                   className="ac-hero-avatar-img"
                 />
               ) : (
@@ -245,13 +245,12 @@ export default function AccountClient() {
               <h1 className="ac-hero-name">{getFullName()}</h1>
               <p className="ac-hero-handle">@{getHandle()}</p>
               <span className="ac-hero-role">
-                <School size={11} strokeWidth={2.4} />
-                {user?.campus || 'Campus Student'}
+                <School size={12} strokeWidth={2.4} />
+                {user?.campus || 'CediMart member'}
               </span>
             </div>
           </div>
 
-          {/* Community stats row */}
           {(followerCount > 0 || followingCount > 0) && (
             <div className="ac-hero-stats">
               <div className="ac-hero-stat">
@@ -265,73 +264,40 @@ export default function AccountClient() {
               </div>
             </div>
           )}
-
-          <div className="ac-hero-actions">
-            <button
-              type="button"
-              className="ac-hero-pill"
-              onClick={() => handleEditField('firstName')}
-            >
-              <Pencil size={13} strokeWidth={2.4} />
-              Edit Profile
-            </button>
-            <button
-              type="button"
-              className="ac-hero-pill ac-hero-pill-muted"
-              onClick={handleLogout}
-            >
-              <LogOut size={13} strokeWidth={2.4} />
-              Logout
-            </button>
-          </div>
         </section>
 
-        {/* ── My Activity ── */}
-        <section className="ac-section">
-          <h2 className="ac-section-title">My Activity</h2>
-          <div className="ac-stats-grid">
-            <Link href="/cart" className="ac-stat-card">
-              <span className="ac-stat-icon" style={{ background: 'var(--ac-accent-bg)', color: 'var(--ac-accent)' }}>
-                <ShoppingCart size={20} strokeWidth={2.2} />
-              </span>
-              <span className="ac-stat-value">{cartCount}</span>
-              <span className="ac-stat-label">Cart</span>
-            </Link>
-
-            <Link href="/orders" className="ac-stat-card">
-              <span className="ac-stat-icon" style={{ background: 'var(--ac-info-bg)', color: 'var(--ac-info)' }}>
-                <Package size={20} strokeWidth={2.2} />
-              </span>
-              <span className="ac-stat-value">{orderCount}</span>
-              <span className="ac-stat-label">Orders</span>
-            </Link>
-
-            <Link href="/saved" className="ac-stat-card">
-              <span className="ac-stat-icon" style={{ background: 'var(--ac-gold-bg)', color: 'var(--ac-gold)' }}>
-                <Heart size={20} strokeWidth={2.2} />
-              </span>
-              <span className="ac-stat-value">{savedCount}</span>
-              <span className="ac-stat-label">Saved</span>
-            </Link>
-
-            <Link href="/listings" className="ac-stat-card">
-              <span className="ac-stat-icon" style={{ background: 'var(--ac-brand-bg)', color: 'var(--ac-brand)' }}>
-                <Package size={20} strokeWidth={2.2} />
-              </span>
-              <span className="ac-stat-value">Shop</span>
-              <span className="ac-stat-label">Browse</span>
-            </Link>
-          </div>
+        {/* ── Activity: overlaps the profile card ── */}
+        <section className="ac-stats-card" aria-label="My activity">
+          <Link href="/orders" className="ac-stat">
+            <span className="ac-stat-icon"><Package size={20} strokeWidth={2.2} /></span>
+            <span className="ac-stat-value">{orderCount}</span>
+            <span className="ac-stat-label">Orders</span>
+          </Link>
+          <Link href="/cart" className="ac-stat">
+            <span className="ac-stat-icon"><ShoppingCart size={20} strokeWidth={2.2} /></span>
+            <span className="ac-stat-value">{cartCount}</span>
+            <span className="ac-stat-label">Cart</span>
+          </Link>
+          <Link href="/saved" className="ac-stat">
+            <span className="ac-stat-icon"><Heart size={20} strokeWidth={2.2} /></span>
+            <span className="ac-stat-value">{savedCount}</span>
+            <span className="ac-stat-label">Saved</span>
+          </Link>
+          <Link href="/listings" className="ac-stat">
+            <span className="ac-stat-icon"><Store size={20} strokeWidth={2.2} /></span>
+            <span className="ac-stat-value ac-stat-text">Shop</span>
+            <span className="ac-stat-label">Browse</span>
+          </Link>
         </section>
 
         {/* ── Shopping ── */}
         <section className="ac-section">
           <h2 className="ac-section-title">Shopping</h2>
           <div className="ac-menu-card">
-            <MenuItem icon={ShoppingCart} label="My Cart" href="/cart" color="accent" />
-            <MenuItem icon={Package} label="Order History" href="/orders" color="info" />
-            <MenuItem icon={Gift} label="Earnings & Rewards" href="/earnings" color="success" />
-            <MenuItem icon={Heart} label="Favorites" href="/favorites" color="danger" />
+            <MenuItem icon={Package} label="Order History" hint="Track and review your orders" href="/orders" />
+            <MenuItem icon={ShoppingCart} label="My Cart" hint="Items waiting for checkout" href="/cart" />
+            <MenuItem icon={Heart} label="Favorites" hint="Everything you've saved" href="/favorites" />
+            <MenuItem icon={Gift} label="Earnings & Rewards" hint="Referral bonuses and credits" href="/earnings" tone="accent" />
           </div>
         </section>
 
@@ -339,34 +305,25 @@ export default function AccountClient() {
         <section className="ac-section">
           <h2 className="ac-section-title">Settings & Support</h2>
           <div className="ac-menu-card">
-            <MenuItem icon={HelpCircle} label="Help & Support" href="/support" color="accent" />
-            <MenuItem icon={Info} label="About CediMart" href="/about" color="info" />
-            <MenuItem
-              icon={ShieldCheck}
-              label="Privacy & Terms"
-              href="/privacy-policy"
-              color="success"
-            />
+            <MenuItem icon={HelpCircle} label="Help & Support" href="/support" />
+            <MenuItem icon={Info} label="About CediMart" href="/about" />
+            <MenuItem icon={ShieldCheck} label="Privacy & Terms" href="/privacy-policy" />
           </div>
         </section>
 
         {/* ── Account ── */}
         <section className="ac-section">
           <h2 className="ac-section-title">Account</h2>
-          <div className="ac-menu-card ac-menu-card-danger">
-            <MenuItem icon={LogOut} label="Logout" onClick={handleLogout} color="accent" />
+          <div className="ac-menu-card">
+            <MenuItem icon={LogOut} label="Logout" onClick={handleLogout} />
             <MenuItem
               icon={Trash2}
               label="Delete Account"
               onClick={() => setDeleteModalOpen(true)}
-              color="danger"
-              destructive
+              tone="danger"
             />
           </div>
         </section>
-
-        <div style={{ height: 40 }} />
-        
       </div>
 
       {/* ── Edit modal ── */}
@@ -442,7 +399,11 @@ export default function AccountClient() {
         </div>
       )}
 
-      {loading && <div className="ac-loading-overlay"><Loader2 size={32} strokeWidth={2.4} className="ac-spin" /></div>}
+      {loading && (
+        <div className="ac-loading-overlay">
+          <Loader2 size={32} strokeWidth={2.4} className="ac-spin" />
+        </div>
+      )}
     </div>
   );
 }

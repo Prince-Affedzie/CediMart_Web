@@ -3,7 +3,7 @@
    Retheme by overriding the variables below (or set them on :root). */
 
 .pg-section {
-  /* CediMart brand tokens: cream / navy / orange */
+  /* CediMart brand tokens: navy / orange on white */
   --pg-navy: #0f2347;
   --pg-navy-2: #1b3566;
   --pg-brand: #ea580c;
@@ -11,7 +11,7 @@
   --pg-brand-dark: #c2410c;
   --pg-surface: #ffffff;
   --pg-bg: #fff;
-  --pg-border: #eadfcc;
+  --pg-border: #e4e8ee;
   --pg-text: #14213d;
   --pg-muted: #4b5a75;
 
@@ -25,7 +25,7 @@
   box-shadow: 0 1px 2px rgba(15, 35, 71, 0.04), 0 8px 24px -12px rgba(15, 35, 71, 0.14);
 }
 
-/* ---------- Header band (scrolls with the page) ---------- */
+/* ---------- Header band (white, orange edge) ---------- */
 
 .pg-head {
   position: relative;
@@ -34,8 +34,9 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 20px;
-  color: #fff;
-  background: linear-gradient(110deg, var(--pg-navy) 0%, var(--pg-navy-2) 100%);
+  color: var(--pg-text);
+  background: #ffffff;
+  border-bottom: 1px solid var(--pg-border);
   overflow: hidden;
 }
 
@@ -55,7 +56,7 @@
   right: 140px;
   width: 140px;
   height: 220%;
-  background: rgba(249, 115, 22, 0.1);
+  background: rgba(234, 88, 12, 0.05);
   transform: rotate(18deg);
   pointer-events: none;
 }
@@ -73,14 +74,14 @@
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: #fff;
+  color: var(--pg-navy);
 }
 
 .pg-sub {
   margin: 4px 0 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--pg-muted);
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -131,7 +132,7 @@
 }
 
 .pg-link:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--pg-navy);
   outline-offset: 2px;
 }
 
