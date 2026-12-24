@@ -2,18 +2,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 
 .sp-page {
-  --sp-bg:        #F4F6F4;
+  /* ── New CediMart palette ── */
+  --sp-bg:        #FFFFFF;
   --sp-surface:   #FFFFFF;
-  --sp-elev:      #F3F4F6;
+  --sp-elev:      #F3F5F8;
+  --sp-border:    #E4E8EE;
 
-  --sp-brand:     #0F766E;
-  --sp-brand-l:   #14B8A6;
-  --sp-brand-bg:  #F0FDF4;
-  --sp-brand-border: #BBF7D0;
+  --sp-brand:         #0F2347;   /* navy */
+  --sp-brand-l:       #1B3566;   /* navy-2 */
+  --sp-brand-bg:      rgba(15, 35, 71, 0.06);
+  --sp-brand-border:  #E4E8EE;
 
-  --sp-t1:        #111827;
-  --sp-t2:        #6B7280;
-  --sp-t3:        #9CA3AF;
+  --sp-accent:        #EA580C;   /* orange */
+  --sp-accent-d:      #C2410C;
+  --sp-accent-bg:     #FFF7ED;
+  --sp-accent-border: #FED7AA;
+
+  --sp-success:       #059669;
+  --sp-success-bg:    #ECFDF5;
+
+  --sp-t1:        #14213D;
+  --sp-t2:        #4B5A75;
+  --sp-t3:        #7D8797;
 
   min-height: 100vh;
   background: var(--sp-bg);
@@ -25,11 +35,12 @@
 
 * { box-sizing: border-box; }
 
-/* ── Hero ── */
+/* ── Hero (white, orange accent edge) ── */
 .sp-hero {
   position: relative;
-  background: var(--sp-brand);
-  padding: 32px 20px 60px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--sp-border);
+  padding: 40px 20px 68px;
   overflow: hidden;
 }
 .sp-hero-inner {
@@ -42,6 +53,8 @@
   align-items: center;
   text-align: center;
 }
+
+/* Soft decorative circles — recolored for a light bg */
 .sp-hero-circle {
   position: absolute;
   border-radius: 50%;
@@ -50,21 +63,21 @@
 .sp-circle-1 {
   width: 220px;
   height: 220px;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(15, 35, 71, 0.06);
   top: -60px;
   right: -60px;
 }
 .sp-circle-2 {
   width: 160px;
   height: 160px;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(15, 35, 71, 0.06);
   top: 40px;
   left: -50px;
 }
 .sp-circle-3 {
   width: 100px;
   height: 100px;
-  background: rgba(255,255,255,0.04);
+  background: rgba(234, 88, 12, 0.05);
   bottom: 10px;
   right: 30px;
 }
@@ -73,8 +86,8 @@
   width: 80px;
   height: 80px;
   border-radius: 40px;
-  background: rgba(255,255,255,0.12);
-  border: 1.5px solid rgba(255,255,255,0.2);
+  background: var(--sp-brand-bg);
+  border: 1.5px solid var(--sp-brand-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,44 +98,45 @@
   height: 62px;
   border-radius: 31px;
   background: #fff;
-  color: #2E7D32;
+  color: var(--sp-brand);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 35, 71, 0.06);
 }
 
 .sp-hero-title {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
-  color: #fff;
+  color: var(--sp-t1);
   letter-spacing: -0.4px;
   margin: 0 0 10px;
 }
 .sp-hero-sub {
   font-size: 14px;
-  color: rgba(255,255,255,0.72);
+  color: var(--sp-t2);
   line-height: 1.55;
   margin: 0 0 24px;
-  max-width: 320px;
+  max-width: 360px;
 }
 .sp-avail-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--sp-success-bg);
+  border: 1px solid rgba(5, 150, 105, 0.16);
   padding: 8px 14px;
   border-radius: 20px;
   font-size: 12px;
-  color: rgba(255,255,255,0.85);
-  font-weight: 500;
+  color: #047857;
+  font-weight: 600;
 }
 .sp-avail-dot {
   width: 7px;
   height: 7px;
   border-radius: 4px;
-  background: #4ADE80;
-  box-shadow: 0 0 8px rgba(74,222,128,0.7);
+  background: var(--sp-success);
+  box-shadow: 0 0 6px rgba(5, 150, 105, 0.5);
 }
 
 /* ── Shell ── */
@@ -138,10 +152,11 @@
 /* ── Channels card ── */
 .sp-channels-card {
   background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
   border-radius: 20px;
   padding: 20px;
   margin-bottom: 14px;
-  box-shadow: 0 8px 20px rgba(15,23,42,0.09);
+  box-shadow: 0 8px 24px -12px rgba(15, 35, 71, 0.12), 0 2px 4px rgba(15, 35, 71, 0.04);
 }
 .sp-card-label {
   font-size: 10px;
@@ -162,15 +177,18 @@
   align-items: center;
   padding: 16px 8px;
   border-radius: 14px;
-  border: 1px solid rgba(0,0,0,0.05);
+  border: 1px solid var(--sp-border);
+  background: #FFFFFF;
   cursor: pointer;
   font-family: inherit;
-  transition: transform .18s, box-shadow .18s;
+  transition: transform .18s, box-shadow .18s, border-color .18s, background .18s;
   text-align: center;
 }
 .sp-channel-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(15,23,42,0.08);
+  border-color: var(--sp-brand);
+  box-shadow: 0 8px 18px rgba(15, 35, 71, 0.08);
+  background: var(--sp-elev);
 }
 .sp-channel-icon-wrap {
   width: 44px;
@@ -186,6 +204,7 @@
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 3px;
+  color: var(--sp-t1);
 }
 .sp-channel-sub {
   font-size: 10px;
@@ -197,10 +216,11 @@
 /* ── Generic card ── */
 .sp-card {
   background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
   border-radius: 20px;
   padding: 20px;
   margin-bottom: 14px;
-  box-shadow: 0 4px 12px rgba(15,23,42,0.055);
+  box-shadow: 0 2px 4px rgba(15, 35, 71, 0.04), 0 8px 24px -14px rgba(15, 35, 71, 0.08);
 }
 .sp-card-title-row {
   display: flex;
@@ -213,7 +233,7 @@
   height: 30px;
   border-radius: 9px;
   background: var(--sp-brand-bg);
-  color: #2E7D32;
+  color: var(--sp-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -246,10 +266,11 @@
   padding: 8px 14px;
   border-radius: 10px;
   text-decoration: none;
-  transition: background .18s, color .18s;
+  transition: background .18s, color .18s, border-color .18s;
 }
 .sp-vendor-link-btn:hover {
   background: var(--sp-brand);
+  border-color: var(--sp-brand);
   color: #fff;
 }
 
@@ -259,7 +280,7 @@
   align-items: center;
   gap: 8px;
   background: var(--sp-elev);
-  border: 1px solid transparent;
+  border: 1px solid var(--sp-border);
   border-radius: 12px;
   padding: 0 12px;
   margin-bottom: 14px;
@@ -267,8 +288,8 @@
 }
 .sp-search-wrap:focus-within {
   background: #fff;
-  border-color: var(--sp-brand-l);
-  box-shadow: 0 0 0 4px rgba(20,184,166,0.10);
+  border-color: var(--sp-brand);
+  box-shadow: 0 0 0 4px rgba(15, 35, 71, 0.10);
 }
 .sp-search-icon {
   color: var(--sp-t3);
@@ -326,18 +347,20 @@
   font-weight: 600;
   padding: 7px 13px;
   border-radius: 20px;
-  border: none;
+  border: 1px solid var(--sp-border);
   cursor: pointer;
   font-family: inherit;
-  transition: background .18s, color .18s;
+  transition: background .18s, color .18s, border-color .18s;
   white-space: nowrap;
 }
 .sp-topic-chip:hover:not(.is-active) {
-  background: #E5E7EB;
-  color: var(--sp-t1);
+  background: #FFFFFF;
+  border-color: var(--sp-brand);
+  color: var(--sp-brand);
 }
 .sp-topic-chip.is-active {
   background: var(--sp-brand);
+  border-color: var(--sp-brand);
   color: #fff;
 }
 
@@ -347,7 +370,7 @@
   flex-direction: column;
 }
 .sp-faq-item {
-  border-bottom: 1px solid var(--sp-elev);
+  border-bottom: 1px solid var(--sp-border);
 }
 .sp-faq-item.is-last { border-bottom: none; }
 
@@ -368,7 +391,7 @@
   height: 28px;
   border-radius: 8px;
   background: var(--sp-brand-bg);
-  color: #166534;
+  color: var(--sp-brand);
   font-size: 10px;
   font-weight: 800;
   display: flex;
@@ -392,7 +415,7 @@
   flex-shrink: 0;
   transition: color .18s;
 }
-.sp-faq-toggle.is-open { color: #2E7D32; }
+.sp-faq-toggle.is-open { color: var(--sp-accent); }
 
 .sp-faq-answer {
   padding: 0 0 16px 40px;
@@ -421,16 +444,18 @@
 .sp-empty-faq-link {
   background: none;
   border: none;
-  color: #2E7D32;
+  color: var(--sp-accent);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   font-family: inherit;
 }
+.sp-empty-faq-link:hover { color: var(--sp-accent-d); }
 
 /* ── Support hours ── */
 .sp-hours-table {
-  background: #F9FAFB;
+  background: var(--sp-elev);
+  border: 1px solid var(--sp-border);
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 14px;
@@ -443,7 +468,7 @@
   padding: 14px 16px;
 }
 .sp-hours-row.has-border {
-  border-bottom: 1px solid #F0F0F0;
+  border-bottom: 1px solid var(--sp-border);
 }
 .sp-hours-day-row {
   display: inline-flex;
@@ -455,14 +480,14 @@
   width: 7px;
   height: 7px;
   border-radius: 4px;
-  background: #4ADE80;
+  background: var(--sp-success);
   flex-shrink: 0;
 }
-.sp-hours-dot.is-off { background: #D1D5DB; }
+.sp-hours-dot.is-off { background: var(--sp-t3); opacity: 0.5; }
 .sp-hours-day {
   font-size: 14px;
   font-weight: 500;
-  color: #374151;
+  color: var(--sp-t1);
 }
 .sp-hours-time {
   font-size: 14px;
@@ -471,25 +496,25 @@
   text-align: right;
   white-space: nowrap;
 }
-.sp-hours-time.is-off { color: var(--sp-t3); }
+.sp-hours-time.is-off { color: var(--sp-t3); font-weight: 600; }
 
 .sp-holiday-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
+  background: var(--sp-accent-bg);
+  border: 1px solid var(--sp-accent-border);
   border-radius: 12px;
   padding: 12px;
   font-size: 12px;
-  color: #92400E;
+  color: var(--sp-accent-d);
   font-weight: 500;
 }
 .sp-holiday-banner svg { flex-shrink: 0; }
 
 /* ── CTA footer ── */
 .sp-cta {
-  background: var(--sp-brand);
+  background: linear-gradient(135deg, var(--sp-brand) 0%, var(--sp-brand-l) 100%);
   border-radius: 22px;
   padding: 28px;
   text-align: center;
@@ -503,7 +528,7 @@
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   top: -80px;
   right: -80px;
   pointer-events: none;
@@ -514,17 +539,20 @@
   color: #fff;
   letter-spacing: -0.3px;
   margin: 0 0 8px;
+  position: relative;
 }
 .sp-cta-sub {
   font-size: 13px;
-  color: rgba(255,255,255,0.68);
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.55;
   margin: 0 0 24px;
+  position: relative;
 }
 .sp-cta-buttons {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  position: relative;
 }
 .sp-cta-primary,
 .sp-cta-secondary {
@@ -544,15 +572,17 @@
   text-decoration: none;
 }
 .sp-cta-primary {
-  background: #25D366;
+  background: var(--sp-accent);
   color: #fff;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
 }
 .sp-cta-primary:hover {
-  filter: brightness(1.08);
+  background: var(--sp-accent-d);
   transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.36);
 }
 .sp-cta-secondary {
-  background: rgba(255,255,255,0.95);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--sp-brand);
 }
 .sp-cta-secondary:hover {
@@ -570,8 +600,8 @@
 
 /* ── Responsive ── */
 @media (max-width: 480px) {
-  .sp-hero { padding: 24px 16px 52px; }
-  .sp-hero-title { font-size: 22px; }
+  .sp-hero { padding: 28px 16px 58px; }
+  .sp-hero-title { font-size: 24px; }
   .sp-hero-sub { font-size: 13px; }
   .sp-shell { padding: 0 12px; }
   .sp-channels-card { padding: 16px; }
@@ -605,6 +635,6 @@
 .sp-vendor-link-btn:focus-visible,
 .sp-search-input:focus-visible,
 .sp-search-clear:focus-visible {
-  outline: 2px solid var(--sp-brand-l);
+  outline: 2px solid var(--sp-brand);
   outline-offset: 2px;
 }

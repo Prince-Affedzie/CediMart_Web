@@ -64,7 +64,7 @@ export default function MobileTabBar() {
           justify-content: center;
           gap: 3px;
           text-decoration: none;
-          color: #7D8797;
+          color: #6B7A93;
           font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
           font-size: 10.5px;
           font-weight: 600;
@@ -78,7 +78,8 @@ export default function MobileTabBar() {
         }
 
         .mtb-tab.is-active {
-          color: #0F2347;
+          color: #EA580C;
+          font-weight: 700;
         }
 
         .mtb-tab-icon-wrap {
@@ -93,7 +94,7 @@ export default function MobileTabBar() {
         }
 
         .mtb-tab.is-active .mtb-tab-icon-wrap {
-          background: rgba(15, 35, 71, 0.06);
+          background: rgba(234, 88, 12, 0.10);
         }
 
         .mtb-tab.is-active::before {
@@ -105,7 +106,7 @@ export default function MobileTabBar() {
           width: 24px;
           height: 2px;
           border-radius: 0 0 2px 2px;
-          background: #0F2347;
+          background: #EA580C;
         }
 
         .mtb-badge {
