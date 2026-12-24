@@ -40,10 +40,9 @@ const MOBILE_LINKS = [
 ];
 
 // Pages where the navbar search bar is hidden.
-// Each entry also covers its sub-routes (e.g. '/cart' covers '/cart/anything').
 const HIDE_SEARCH_ON = [
-  '/feed',         // full-screen video, has its own search
-  '/listings',     // has its own search box in the page top bar
+  '/feed',
+  '/listings',
   '/cart',
   '/checkout',
   '/login',
@@ -56,8 +55,6 @@ const HIDE_SEARCH_ON = [
   '/orders','/account','/auth','/messages','/terms',
   '/product','/privacy-policy','/sell','/vendors','/visual-search','/about',
   '/support','/payment','/order-confirmed','/download','/favorites','/contact'
-
-
 ];
 
 export default function Header() {
@@ -96,18 +93,18 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-[200]">
       <style>{`
-        .nav, .mobile-menu { font-family: inherit; } /* Inter from the root layout */
+        .nav, .mobile-menu { font-family: inherit; }
 
-/* ── Navy bar ── */
+/* ── White bar ── */
 .nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 clamp(16px, 5vw, 80px);
   min-height: 64px;
-  background: #0F2347;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 10px rgba(15, 35, 71, 0.25);
+  background: #FFFFFF;
+  border-bottom: 1px solid #E4E8EE;
+  box-shadow: 0 2px 10px rgba(15, 35, 71, 0.06);
   gap: 16px;
   position: relative;
   z-index: 200;
@@ -131,11 +128,11 @@ export default function Header() {
 .nav-logo-text {
   font-size: 19px;
   font-weight: 800;
-  color: #FFFFFF !important;
+  color: #0F2347 !important;
   letter-spacing: -0.4px;
 }
 .nav-logo-text span {
-  color: #F97316 !important;
+  color: #EA580C !important;
 }
 
 /* Search (sits between logo and links on desktop) */
@@ -160,7 +157,7 @@ export default function Header() {
 .nav-link {
   font-size: 13.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4B5A75;
   background: transparent;
   text-decoration: none;
   transition: color 0.18s, background 0.18s;
@@ -173,12 +170,12 @@ export default function Header() {
   position: relative;
 }
 .nav-link:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.1);
+  color: #0F2347;
+  background: #F3F5F8;
 }
 .nav-link.active {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.1);
+  color: #0F2347;
+  background: #F3F5F8;
   font-weight: 700;
 }
 .nav-link.active::after {
@@ -189,7 +186,7 @@ export default function Header() {
   right: 12px;
   height: 2px;
   border-radius: 2px;
-  background: #F97316;
+  background: #EA580C;
 }
 .nav-link-icon {
   width: 15px;
@@ -213,19 +210,19 @@ export default function Header() {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
+  background: #F3F5F8;
+  border: 1px solid #E4E8EE;
+  color: #0F2347;
   text-decoration: none;
   transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
 }
 .nav-counter:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #FFFFFF;
+  border-color: #0F2347;
   transform: translateY(-1px);
 }
 .nav-counter.is-empty {
-  color: rgba(255, 255, 255, 0.7);
+  color: #7D8797;
 }
 
 .nav-counter-badge {
@@ -244,16 +241,16 @@ export default function Header() {
   align-items: center;
   justify-content: center;
   font-variant-numeric: tabular-nums;
-  border: 2px solid #0F2347;
+  border: 2px solid #FFFFFF;
   box-sizing: content-box;
 }
 .nav-counter-badge.is-zero {
   display: none;
 }
-/* Favourites badge: white on navy so it stays visible */
+/* Favourites badge: navy on white so it stays readable */
 .nav-counter-badge.brand {
-  background: #FFFFFF;
-  color: #0F2347;
+  background: #0F2347;
+  color: #FFFFFF;
 }
 
 .nav-login {
@@ -277,13 +274,13 @@ export default function Header() {
   box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45);
 }
 
-/* Keyboard focus: white on the navy bar, navy inside the white drawer */
+/* Keyboard focus: navy on white everywhere in the header */
 .nav-link:focus-visible,
 .nav-counter:focus-visible,
 .nav-login:focus-visible,
 .nav-hamburger:focus-visible,
 .mobile-menu-close:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid #0F2347;
   outline-offset: 2px;
 }
 .mobile-nav-link:focus-visible,
@@ -295,9 +292,9 @@ export default function Header() {
 /* Hamburger (mobile only, on the left) */
 .nav-hamburger {
   display: none;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: #F3F5F8;
+  border: 1px solid #E4E8EE;
+  color: #0F2347;
   cursor: pointer;
   padding: 0;
   width: 40px;
@@ -324,7 +321,7 @@ export default function Header() {
   pointer-events: auto;
 }
 
-/* Mobile menu panel: navy header, white body */
+/* Mobile menu panel: white header, white body */
 .mobile-menu {
   position: fixed;
   top: 0;
@@ -348,16 +345,17 @@ export default function Header() {
   align-items: center;
   justify-content: space-between;
   padding: 16px 18px;
-  background: #0F2347;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E4E8EE;
   flex-shrink: 0;
 }
 .mobile-menu-close {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: #F3F5F8;
+  border: 1px solid #E4E8EE;
+  color: #0F2347;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -418,7 +416,7 @@ export default function Header() {
   color: #FFFFFF;
 }
 
-/* ── Footer block: tightened & raised ── */
+/* ── Footer block ── */
 .mobile-menu-foot {
   flex-shrink: 0;
   padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
