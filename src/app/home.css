@@ -64,21 +64,29 @@
 .home-section-link:hover { color: var(--link-hover); text-decoration: underline; }
 
 /* Title accents (DealsRail) */
-.home-section-title.is-danger  { color: var(--brand); }
-.home-section-title.is-brand   { color: var(--brand); }
-.home-section-title.is-success { color: #15803D; }
-.home-section-title.is-warning { color: #B45309; }
+.home-section-title.is-danger  { color: #fff; }
+.home-section-title.is-brand   { color: #fff; }
+.home-section-title.is-success { color: #fff; }
+.home-section-title.is-warning { color: #fff; }
 .home-section-title.is-primary { color: var(--navy); }
 
 /* Flash Sales: navy header band */
+/* Flash Sales: white header band with orange accent edge */
 .home-section:has(.home-section-title.is-danger) { padding-top: 0; overflow: hidden; }
 .home-section:has(.home-section-title.is-danger) .home-section-head {
-  background: linear-gradient(90deg, var(--navy), var(--navy-2));
-  margin: 0 -20px 16px; padding: 14px 20px; border-bottom: none;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border, #E4E8EE);
+  margin: 0 -20px 16px;
+  padding: 14px 20px;
+  position: relative;
 }
-.home-section:has(.home-section-title.is-danger) .home-section-title { color: #fff; }
-.home-section:has(.home-section-title.is-danger) .home-section-sub   { color: rgba(255,255,255,.7); }
-.home-section:has(.home-section-title.is-danger) .home-section-link  { color: #FDBA74; }
+.home-section:has(.home-section-title.is-danger) .home-section-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--orange, #EA580C);
+}
 
 /* ══════════════════════ Trust strip (navy) ══════════════════════ */
 .trust-strip {

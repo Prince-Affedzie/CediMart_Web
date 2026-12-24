@@ -29,7 +29,7 @@ export default function HomePage() {
 
         <DealsRail
           tag="urgent-sale" title="Flash Sales" subtitle="Grab them before they're gone"
-          accent="danger" seeAllHref="/tag/urgent-sale"
+           seeAllHref="/tag/urgent-sale"
         />
 
         <ProductGrid
